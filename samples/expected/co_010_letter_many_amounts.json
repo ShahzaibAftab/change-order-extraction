@@ -1,0 +1,15 @@
+{
+  "note": "Narrative letter with five dollar amounts; only $31,200 is this change. Ordinal date 'March 3rd, 2025'. Days as 'fourteen (14)'. Unsigned acceptance with an explicit request to countersign.",
+  "fields": {
+    "project_name": {"any_of": ["Aurora Ridge Senior Living - Memory Care Wing", "Aurora Ridge Senior Living Memory Care Wing"]},
+    "contract_number": "ARSL-0922",
+    "change_order_number": "2",
+    "date": "2025-03-03",
+    "requested_by": {"any_of": ["Aurora Ridge Senior Living", "Elena Vasquez"]},
+    "description": {"keywords": ["nurse call", "wireless"]},
+    "amount": 31200.00,
+    "schedule_impact_days": 14,
+    "approval_status": {"any_of": ["pending", null]}
+  },
+  "expect_needs_review": null
+}

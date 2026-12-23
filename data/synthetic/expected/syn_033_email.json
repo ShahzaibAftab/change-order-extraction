@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Copper Canyon Fire Station No. 4",
+    "contract_number": "GC-2021-767",
+    "change_order_number": "2",
+    "amount": -5033.44,
+    "schedule_impact_days": 21,
+    "approval_status": "approved",
+    "date": "2023-04-03",
+    "requested_by": {
+      "any_of": [
+        "Owner (Northgate Unified School District)",
+        "Northgate Unified School District",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "backflow",
+        "irrigation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Lincoln Tech Campus Building 3",
+    "contract_number": "LTC-1191",
+    "change_order_number": "19",
+    "amount": -1442.0,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2025-11-15",
+    "requested_by": {
+      "any_of": [
+        "Aisha Rahman, Mesa Verde Living, Inc.",
+        "Aisha Rahman",
+        "Mesa Verde Living, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "painting",
+        "elevation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

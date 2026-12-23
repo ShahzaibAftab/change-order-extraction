@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Northgate Elementary School Addition",
+    "contract_number": "NES-6106",
+    "change_order_number": "29",
+    "amount": 6454.88,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2023-03-11",
+    "requested_by": {
+      "any_of": [
+        "Owner (Bayfront Hospitality Group)",
+        "Bayfront Hospitality Group",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "footing",
+        "concrete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

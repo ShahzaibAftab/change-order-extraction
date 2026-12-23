@@ -1,0 +1,20 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Harborview Medical Clinic Fit-Out",
+    "contract_number": "HMC-2614",
+    "change_order_number": "35",
+    "amount": 4878.31,
+    "schedule_impact_days": 14,
+    "approval_status": "approved",
+    "date": null,
+    "requested_by": null,
+    "description": {
+      "keywords": [
+        "footing",
+        "concrete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Silver Lake Aquatic Center",
+    "contract_number": "23-3943",
+    "change_order_number": "34",
+    "amount": 2236.31,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2023-02-07",
+    "requested_by": {
+      "any_of": [
+        "Owner (Redwood County)",
+        "Redwood County",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "footing",
+        "concrete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

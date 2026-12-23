@@ -1,0 +1,5 @@
+{
+  "note": "Image-only PDF. No text layer and no OCR: every field null, record flagged.",
+  "fields": {},
+  "expect_needs_review": true
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Oak Park Middle School HVAC Replacement",
+    "contract_number": "C-2022-614",
+    "change_order_number": "23",
+    "amount": 8910.23,
+    "schedule_impact_days": 14,
+    "approval_status": "pending",
+    "date": "2023-11-06",
+    "requested_by": {
+      "any_of": [
+        "Owner (City of Granite Falls)",
+        "City of Granite Falls",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,40 @@
+{
+  "project_name": {
+    "value": "Eastside Bus Maintenance Facility",
+    "confidence": 0.99
+  },
+  "contract_number": {
+    "value": "LRTA-C-22-0391",
+    "confidence": 0.99
+  },
+  "change_order_number": {
+    "value": "11",
+    "confidence": 0.99
+  },
+  "date": {
+    "value": "2025-02-06",
+    "confidence": 0.99
+  },
+  "requested_by": {
+    "value": "Lakeshore Regional Transit Authority (Owner)",
+    "confidence": 0.99
+  },
+  "description": {
+    "value": "Delete the automatic irrigation system and associated controller at the north landscape buffer (Spec Section 32 84 00). Owner will provide hand watering during the plant establishment period. Contractor to restore planting beds where irrigation trenching was started",
+    "confidence": 0.99
+  },
+  "amount": {
+    "value": -12480.0,
+    "confidence": 0.99
+  },
+  "schedule_impact_days": {
+    "value": 0,
+    "confidence": 0.99
+  },
+  "approval_status": {
+    "value": "approved",
+    "confidence": 0.99
+  },
+  "needs_review": false,
+  "review_reasons": []
+}

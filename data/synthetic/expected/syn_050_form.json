@@ -1,0 +1,24 @@
+{
+  "note": "synthetic form planted inconsistency: sums",
+  "fields": {
+    "project_name": "Mesa Verde Senior Apartments",
+    "contract_number": "GC-2023-312",
+    "change_order_number": "6",
+    "amount": 39811.0,
+    "schedule_impact_days": null,
+    "approval_status": null,
+    "date": "2023-12-24",
+    "requested_by": {
+      "any_of": [
+        "Bluestone Construction Co."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "footing",
+        "concrete"
+      ]
+    }
+  },
+  "expect_needs_review": true
+}

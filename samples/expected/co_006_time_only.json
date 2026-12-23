@@ -1,0 +1,15 @@
+{
+  "note": "No-cost change (amount 0, not null). Time impact only as original/revised completion dates: June 30 -> July 21 = 21 days. Day-first date '8 July 2025'.",
+  "fields": {
+    "project_name": "Cedar Valley Middle School Gymnasium Addition",
+    "contract_number": "CVSD-2024-GYM-01",
+    "change_order_number": "3",
+    "date": "2025-07-08",
+    "requested_by": {"any_of": ["Cedar Valley School District", "Owner"]},
+    "description": {"keywords": ["steel", "erection", "resequence"]},
+    "amount": 0.0,
+    "schedule_impact_days": 21,
+    "approval_status": "approved"
+  },
+  "expect_needs_review": null
+}

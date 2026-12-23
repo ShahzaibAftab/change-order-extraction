@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Granite Falls Public Works Yard",
+    "contract_number": "24-5337",
+    "change_order_number": "36",
+    "amount": 43441.59,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2024-10-23",
+    "requested_by": {
+      "any_of": [
+        "Owner (Northgate Unified School District)",
+        "Northgate Unified School District",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

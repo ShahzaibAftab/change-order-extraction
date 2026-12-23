@@ -1,0 +1,21 @@
+CASCADE GENERAL CONTRACTORS
+CHANGE ORDER
+
+Date:                 2023-11-06
+Change Order No.:     CO-023
+Contract #:           C-2022-614
+Project:              Oak Park Middle School HVAC Replacement
+Requested By:         Owner (City of Granite Falls)
+
+Description:
+Upgrade restroom partitions from powder-coated steel to solid phenolic.
+
+  Equipment                                      $6,121.56
+  Material                                       $1,079.86
+  Subcontractor                                  $1,708.81
+                                          ----------------
+  TOTAL CHANGE ORDER AMOUNT                      $8,910.23
+
+Time Extension: 14 days
+
+Status: Pending Owner Approval

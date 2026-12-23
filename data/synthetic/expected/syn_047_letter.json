@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": "C-2024-915",
+    "change_order_number": "10",
+    "amount": 74976.96,
+    "schedule_impact_days": null,
+    "approval_status": "pending",
+    "date": "2024-01-08",
+    "requested_by": {
+      "any_of": [
+        "Owner (City of Granite Falls)",
+        "City of Granite Falls",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "access door",
+        "fire"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form planted inconsistency: line_items",
+  "fields": {
+    "project_name": "Kingsbridge Library Branch",
+    "contract_number": "KLB-2196",
+    "change_order_number": "5",
+    "amount": 42880.31,
+    "schedule_impact_days": 0,
+    "approval_status": "rejected",
+    "date": "2024-02-10",
+    "requested_by": {
+      "any_of": [
+        "Owner (City of Pine Hollow)",
+        "City of Pine Hollow",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": true
+}

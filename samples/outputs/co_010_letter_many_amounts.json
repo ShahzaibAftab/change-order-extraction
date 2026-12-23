@@ -1,0 +1,47 @@
+{
+  "project_name": {
+    "value": null,
+    "confidence": 0.12
+  },
+  "contract_number": {
+    "value": "ARSL-0922",
+    "confidence": 0.99
+  },
+  "change_order_number": {
+    "value": "2",
+    "confidence": 0.99
+  },
+  "date": {
+    "value": null,
+    "confidence": 0.27
+  },
+  "requested_by": {
+    "value": null,
+    "confidence": 0.21
+  },
+  "description": {
+    "value": null,
+    "confidence": 0.02
+  },
+  "amount": {
+    "value": null,
+    "confidence": 0.02
+  },
+  "schedule_impact_days": {
+    "value": 14,
+    "confidence": 0.99
+  },
+  "approval_status": {
+    "value": null,
+    "confidence": 0.28
+  },
+  "needs_review": true,
+  "review_reasons": [
+    "project_name: confidence 0.12 below 0.80 (rule-based extractor found nothing (rules-only mode))",
+    "date: confidence 0.27 below 0.80 (rule-based extractor found nothing (rules-only mode))",
+    "requested_by: confidence 0.21 below 0.80 (rule-based extractor found nothing (rules-only mode))",
+    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
+    "amount: not found in document (rule-based extractor found nothing (rules-only mode))",
+    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
+  ]
+}

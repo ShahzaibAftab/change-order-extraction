@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Pine Hollow Water Treatment Plant Upgrade",
+    "contract_number": null,
+    "change_order_number": "37",
+    "amount": -1802.0,
+    "schedule_impact_days": 1,
+    "approval_status": "approved",
+    "date": "2023-07-22",
+    "requested_by": {
+      "any_of": [
+        "Owner (Redwood County)",
+        "Redwood County",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "casework",
+        "sink"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

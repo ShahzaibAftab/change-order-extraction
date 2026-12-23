@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Granite Falls Public Works Yard",
+    "contract_number": "GFP-5121",
+    "change_order_number": "26",
+    "amount": 15088.31,
+    "schedule_impact_days": 3,
+    "approval_status": "pending",
+    "date": null,
+    "requested_by": {
+      "any_of": [
+        "Architect - Ortega Lin Architects",
+        "Ortega Lin Architects",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "bollard",
+        "light"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

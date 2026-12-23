@@ -1,0 +1,15 @@
+{
+  "note": "Email thread. Distractors: PCO 14 vs Change Order No. 6; contractor asked for 2 days but the architect granted none; two Sent dates. No contract number anywhere -> null.",
+  "fields": {
+    "project_name": {"any_of": ["Riverside CHC Ph 2", "Riverside CHC Phase 2", "Riverside Community Health Center Phase 2"]},
+    "contract_number": null,
+    "change_order_number": "6",
+    "date": "2025-04-22",
+    "requested_by": {"any_of": ["Priya Raman", "Halverson Rowe Architects", "Priya Raman, Halverson Rowe Architects"]},
+    "description": {"keywords": ["floor drain", "relocat", "kitchen"]},
+    "amount": 4310.00,
+    "schedule_impact_days": 0,
+    "approval_status": "approved"
+  },
+  "expect_needs_review": null
+}

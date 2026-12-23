@@ -1,0 +1,43 @@
+from co_extract.confidence import SMOOTHING_K, Calibrator, Profile, build_table, prior
+from co_extract.evaluation import matches
+
+
+def p(**kw):
+    base = dict(source="llm", kind="value", grounding="verified", agreement="single", certainty="high")
+    base.update(kw)
+    return Profile(**base)
+
+
+def test_priors_respect_evidence_ordering():
+    assert prior(p(grounding="verified")) > prior(p(grounding="quote_only"))
+    assert prior(p(agreement="agree")) > prior(p(agreement="single")) > prior(p(agreement="disagree"))
+    assert prior(p(certainty="high")) > prior(p(certainty="medium")) > prior(p(certainty="low"))
+    assert prior(Profile("llm", "null", agreement="both_null")) > prior(Profile("llm", "null", agreement="withheld"))
+
+
+def test_unseen_profile_scores_its_prior():
+    assert abs(Calibrator().score("amount", p()) - prior(p())) < 1e-9
+
+
+def test_calibration_moves_score_towards_observed_accuracy():
+    key = p().key
+    # 40 observations of this profile, only 20 correct -> score near 0.5, not the 0.92 prior
+    records = [("amount", key, i % 2 == 0) for i in range(40)]
+    cal = Calibrator(build_table(records, {}))
+    s = cal.score("amount", p())
+    assert 0.5 < s < 0.6
+    # another field with no own data backs off to the pooled estimate
+    pooled = (20 + SMOOTHING_K * prior(p())) / (40 + SMOOTHING_K)
+    assert abs(cal.score("date", p()) - pooled) < 1e-9
+
+
+def test_gold_matching_rules():
+    assert matches("amount", -12480.0, -12480)
+    assert matches("contract_number", None, None)
+    assert not matches("contract_number", "X-1", None)          # a value where gold says absent is wrong
+    assert not matches("amount", None, 100.0)                     # a null where gold has a value is wrong
+    assert matches("requested_by", "Franklin County Health District", {"any_of": ["Owner (Franklin County Health District)"]})
+    assert matches("approval_status", None, {"any_of": ["pending", None]})
+    assert matches("description", "Relocate three floor drains in Kitchen 108", {"keywords": ["floor drain", "relocat", "kitchen"]})
+    assert not matches("description", "Add outlets", {"keywords": ["floor drain", "relocat", "kitchen"]})
+    assert matches("change_order_number", "CO-007", "7")

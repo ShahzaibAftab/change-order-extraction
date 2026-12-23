@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": null,
+    "contract_number": "LTC-2224",
+    "change_order_number": "14",
+    "amount": 16484.0,
+    "schedule_impact_days": 30,
+    "approval_status": "approved",
+    "date": "2024-11-02",
+    "requested_by": {
+      "any_of": [
+        "Owner (Lincoln Technical College)",
+        "Lincoln Technical College",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

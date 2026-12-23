@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": "SBP-3012",
+    "change_order_number": "15",
+    "amount": 234087.0,
+    "schedule_impact_days": 4,
+    "approval_status": null,
+    "date": "2025-10-18",
+    "requested_by": {
+      "any_of": [
+        "Architect - Field & Frame Design",
+        "Field & Frame Design",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "rock",
+        "excavation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

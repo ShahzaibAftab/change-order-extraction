@@ -1,0 +1,43 @@
+{
+  "project_name": {
+    "value": "Harbor View Apartments - Building C",
+    "confidence": 0.99
+  },
+  "contract_number": {
+    "value": "HV-2023-88",
+    "confidence": 0.99
+  },
+  "change_order_number": {
+    "value": "07",
+    "confidence": 0.99
+  },
+  "date": {
+    "value": "2025-01-27",
+    "confidence": 0.99
+  },
+  "requested_by": {
+    "value": "Bayline Development Group (Owner)",
+    "confidence": 0.99
+  },
+  "description": {
+    "value": "Upgrade corridor flooring on floors 2-4 from VCT to luxury vinyl plank (LVP) per Owner's finish selection memo dated 1/15/2025",
+    "confidence": 0.99
+  },
+  "amount": {
+    "value": 9510.0,
+    "confidence": 0.45
+  },
+  "schedule_impact_days": {
+    "value": 4,
+    "confidence": 0.99
+  },
+  "approval_status": {
+    "value": null,
+    "confidence": 0.28
+  },
+  "needs_review": true,
+  "review_reasons": [
+    "line_items_mismatch: line items sum to $9,150.00 but the amount is $9,510.00",
+    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
+  ]
+}

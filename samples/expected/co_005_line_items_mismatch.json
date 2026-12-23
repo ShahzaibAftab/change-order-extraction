@@ -1,0 +1,15 @@
+{
+  "note": "Line items sum to $9,150.00 but the stated total is $9,510.00 (transposed digits). The extracted amount is the stated total, but the record must be flagged.",
+  "fields": {
+    "project_name": "Harbor View Apartments - Building C",
+    "contract_number": "HV-2023-88",
+    "change_order_number": "07",
+    "date": "2025-01-27",
+    "requested_by": {"any_of": ["Bayline Development Group (Owner)", "Bayline Development Group"]},
+    "description": {"keywords": ["corridor", "vinyl", "plank"]},
+    "amount": 9510.00,
+    "schedule_impact_days": 4,
+    "approval_status": "approved"
+  },
+  "expect_needs_review": true
+}

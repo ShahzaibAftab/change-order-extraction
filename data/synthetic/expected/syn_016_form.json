@@ -1,0 +1,24 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": "SBP-1696",
+    "change_order_number": "9",
+    "amount": 80322.09,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2025-10-13",
+    "requested_by": {
+      "any_of": [
+        "Bluestone Construction Co."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "backflow",
+        "irrigation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

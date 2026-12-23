@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Copper Canyon Fire Station No. 4",
+    "contract_number": "K-2024-391",
+    "change_order_number": "3",
+    "amount": 171620.0,
+    "schedule_impact_days": 10,
+    "approval_status": "rejected",
+    "date": "2024-10-10",
+    "requested_by": {
+      "any_of": [
+        "Aisha Rahman, City of Granite Falls",
+        "Aisha Rahman",
+        "City of Granite Falls"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "footing",
+        "concrete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

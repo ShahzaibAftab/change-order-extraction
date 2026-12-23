@@ -1,0 +1,15 @@
+{
+  "note": "Deductive change order: negative amount shown in parentheses with a CREDIT suffix; 'No change in Contract Time' means 0, not null.",
+  "fields": {
+    "project_name": "Eastside Bus Maintenance Facility",
+    "contract_number": "LRTA-C-22-0391",
+    "change_order_number": "11",
+    "date": "2025-02-06",
+    "requested_by": {"any_of": ["Lakeshore Regional Transit Authority (Owner)", "Lakeshore Regional Transit Authority", "Owner"]},
+    "description": {"keywords": ["irrigation", "delete"]},
+    "amount": -12480.00,
+    "schedule_impact_days": 0,
+    "approval_status": "approved"
+  },
+  "expect_needs_review": false
+}

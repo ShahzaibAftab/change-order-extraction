@@ -1,0 +1,20 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Marina Bay Parking Structure",
+    "contract_number": "25-4279",
+    "change_order_number": "11",
+    "amount": 8568.31,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": null,
+    "requested_by": null,
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

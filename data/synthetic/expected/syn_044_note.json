@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Mesa Verde Senior Apartments",
+    "contract_number": "MVS-1526",
+    "change_order_number": "27",
+    "amount": 1583.0,
+    "schedule_impact_days": 30,
+    "approval_status": "pending",
+    "date": "2025-09-21",
+    "requested_by": {
+      "any_of": [
+        "Owner (Marina Bay Port Authority)",
+        "Marina Bay Port Authority",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "rock",
+        "excavation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

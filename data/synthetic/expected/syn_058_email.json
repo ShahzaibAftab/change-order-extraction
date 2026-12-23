@@ -1,0 +1,24 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Marina Bay Parking Structure",
+    "contract_number": "CN-2024-360",
+    "change_order_number": "10",
+    "amount": 0.0,
+    "schedule_impact_days": 1,
+    "approval_status": "pending",
+    "date": "2024-05-17",
+    "requested_by": {
+      "any_of": [
+        "Bluestone Construction Co."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "sprinkler",
+        "mezzanine"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "rules": {
+   "fitted_on": "data/synthetic/docs (60 documents, 540 fields)",
+   "date": "2026-12-23",
+   "model": null,
+   "prompt_version": null
+  },
+  "fitted_on": "rules: data/synthetic/docs (60 documents, 540 fields)"
+ },
+ "pooled": {
+  "rules|null|-|solo|-": {
+   "n": 225,
+   "correct": 42
+  },
+  "rules|value|-|solo|-": {
+   "n": 315,
+   "correct": 315
+  }
+ },
+ "per_field": {
+  "amount": {
+   "rules|null|-|solo|-": {
+    "n": 34,
+    "correct": 0
+   },
+   "rules|value|-|solo|-": {
+    "n": 26,
+    "correct": 26
+   }
+  },
+  "approval_status": {
+   "rules|null|-|solo|-": {
+    "n": 27,
+    "correct": 8
+   },
+   "rules|value|-|solo|-": {
+    "n": 33,
+    "correct": 33
+   }
+  },
+  "change_order_number": {
+   "rules|null|-|solo|-": {
+    "n": 7,
+    "correct": 0
+   },
+   "rules|value|-|solo|-": {
+    "n": 53,
+    "correct": 53
+   }
+  },
+  "contract_number": {
+   "rules|null|-|solo|-": {
+    "n": 18,
+    "correct": 5
+   },
+   "rules|value|-|solo|-": {
+    "n": 42,
+    "correct": 42
+   }
+  },
+  "date": {
+   "rules|null|-|solo|-": {
+    "n": 14,
+    "correct": 4
+   },
+   "rules|value|-|solo|-": {
+    "n": 46,
+    "correct": 46
+   }
+  },
+  "description": {
+   "rules|null|-|solo|-": {
+    "n": 37,
+    "correct": 0
+   },
+   "rules|value|-|solo|-": {
+    "n": 23,
+    "correct": 23
+   }
+  },
+  "project_name": {
+   "rules|null|-|solo|-": {
+    "n": 37,
+    "correct": 4
+   },
+   "rules|value|-|solo|-": {
+    "n": 23,
+    "correct": 23
+   }
+  },
+  "requested_by": {
+   "rules|null|-|solo|-": {
+    "n": 29,
+    "correct": 6
+   },
+   "rules|value|-|solo|-": {
+    "n": 31,
+    "correct": 31
+   }
+  },
+  "schedule_impact_days": {
+   "rules|null|-|solo|-": {
+    "n": 22,
+    "correct": 15
+   },
+   "rules|value|-|solo|-": {
+    "n": 38,
+    "correct": 38
+   }
+  }
+ }
+}

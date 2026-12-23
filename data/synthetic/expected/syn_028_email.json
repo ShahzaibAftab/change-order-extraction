@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Old Mill Lofts Adaptive Reuse",
+    "contract_number": "24-299",
+    "change_order_number": "22",
+    "amount": 27049.83,
+    "schedule_impact_days": 3,
+    "approval_status": "approved",
+    "date": "2024-01-20",
+    "requested_by": {
+      "any_of": [
+        "Carlos Mendes, Marina Bay Port Authority",
+        "Carlos Mendes",
+        "Marina Bay Port Authority"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "vinyl",
+        "corridor"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

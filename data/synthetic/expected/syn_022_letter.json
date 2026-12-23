@@ -1,0 +1,29 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": null,
+    "contract_number": "CN-2021-865",
+    "change_order_number": "4",
+    "amount": 200395.76,
+    "schedule_impact_days": 0,
+    "approval_status": {
+      "any_of": [
+        null,
+        "pending"
+      ]
+    },
+    "date": "2023-06-09",
+    "requested_by": {
+      "any_of": [
+        "Ironwood Builders, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "backflow",
+        "irrigation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

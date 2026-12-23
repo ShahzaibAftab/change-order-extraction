@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Silver Lake Aquatic Center",
+    "contract_number": "25-8857",
+    "change_order_number": "4",
+    "amount": 83986.0,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2025-06-01",
+    "requested_by": {
+      "any_of": [
+        "Architect - Lumen Architecture",
+        "Lumen Architecture",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "casework",
+        "sink"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

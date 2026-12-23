@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": null,
+    "contract_number": "GFP-6658",
+    "change_order_number": "10",
+    "amount": 0.0,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2023-12-25",
+    "requested_by": {
+      "any_of": [
+        "Owner (City of Granite Falls)",
+        "City of Granite Falls",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "access door",
+        "fire"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

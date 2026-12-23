@@ -1,0 +1,15 @@
+{
+  "note": "Rejected change order request. Amount and time are what was requested; the status carries the rejection. Two dates: request date is the document date, not the response date.",
+  "fields": {
+    "project_name": "Oakmont Medical Office Building",
+    "contract_number": "2024-OMB-112",
+    "change_order_number": "15",
+    "date": "2025-05-02",
+    "requested_by": "Brightline Mechanical, Inc.",
+    "description": {"keywords": ["curb adapter", "rtu"]},
+    "amount": 6200.00,
+    "schedule_impact_days": 2,
+    "approval_status": "rejected"
+  },
+  "expect_needs_review": null
+}

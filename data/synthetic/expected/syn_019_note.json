@@ -1,0 +1,24 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": "K-2021-174",
+    "change_order_number": "22",
+    "amount": 211903.68,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2023-06-29",
+    "requested_by": {
+      "any_of": [
+        "Hartley & Sons Construction"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "led",
+        "fixture"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

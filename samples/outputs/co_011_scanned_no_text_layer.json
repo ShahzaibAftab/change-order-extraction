@@ -1,0 +1,42 @@
+{
+  "project_name": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "contract_number": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "change_order_number": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "date": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "requested_by": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "description": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "amount": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "schedule_impact_days": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "approval_status": {
+    "value": null,
+    "confidence": 0.1
+  },
+  "needs_review": true,
+  "review_reasons": [
+    "PDF has no usable text layer (likely a scanned image); OCR is not supported, so nothing could be extracted"
+  ]
+}

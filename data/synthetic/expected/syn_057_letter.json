@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Westlake Transit Hub",
+    "contract_number": "C-2021-983",
+    "change_order_number": "28",
+    "amount": -37372.0,
+    "schedule_impact_days": null,
+    "approval_status": "rejected",
+    "date": "2023-03-19",
+    "requested_by": {
+      "any_of": [
+        "James Whitaker, Mesa Verde Living, Inc.",
+        "James Whitaker",
+        "Mesa Verde Living, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "canopy",
+        "delete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

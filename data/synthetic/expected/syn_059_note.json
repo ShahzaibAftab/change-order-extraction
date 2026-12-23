@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Fairview Distribution Center",
+    "contract_number": "GC-2024-978",
+    "change_order_number": "20",
+    "amount": -11476.0,
+    "schedule_impact_days": null,
+    "approval_status": "rejected",
+    "date": "2024-08-02",
+    "requested_by": {
+      "any_of": [
+        "Architect - Ortega Lin Architects",
+        "Ortega Lin Architects",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "solar",
+        "conduit"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Oak Park Middle School HVAC Replacement",
+    "contract_number": "OPM-7863",
+    "change_order_number": "2",
+    "amount": -9739.19,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2023-05-29",
+    "requested_by": {
+      "any_of": [
+        "Architect - Northpoint Studio",
+        "Northpoint Studio",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "painting",
+        "elevation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

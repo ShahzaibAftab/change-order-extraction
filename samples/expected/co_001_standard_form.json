@@ -1,0 +1,15 @@
+{
+  "note": "Clean structured form. All nine fields present; contract sums and line items reconcile; all three signatures executed.",
+  "fields": {
+    "project_name": "Riverside Community Health Center - Phase 2",
+    "contract_number": "RCH-2024-117",
+    "change_order_number": "004",
+    "date": "2025-03-14",
+    "requested_by": {"any_of": ["Owner (Franklin County Health District)", "Franklin County Health District", "Owner"]},
+    "description": {"keywords": ["sink", "exam", "piping"]},
+    "amount": 18750.00,
+    "schedule_impact_days": 5,
+    "approval_status": "approved"
+  },
+  "expect_needs_review": false
+}

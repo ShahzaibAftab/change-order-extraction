@@ -1,0 +1,8 @@
+CHANGE ORDER LOG - Harbor View Apartments - Building C   (Contract HV-2023-88)
+Updated 02/14/2025
+
+CO #  Date        Description                               Amount       Days  Status
+05    11/18/2024  Add fire caulking at unit demising walls  $3,420.00     0    Approved
+06    12/09/2024  Delete balcony privacy screens            ($7,880.00)   0    Approved
+07    01/27/2025  Corridor LVP upgrade floors 2-4           $9,510.00     4    Approved
+08    02/11/2025  Additional roof drain at Grid C/7         $2,265.00     2    Pending

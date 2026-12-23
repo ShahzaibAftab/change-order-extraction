@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Kingsbridge Library Branch",
+    "contract_number": "K-2022-464",
+    "change_order_number": "12",
+    "amount": -7481.27,
+    "schedule_impact_days": 0,
+    "approval_status": "rejected",
+    "date": "2023-12-20",
+    "requested_by": {
+      "any_of": [
+        "Owner (Diocese of Wexford)",
+        "Diocese of Wexford",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "solar",
+        "conduit"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

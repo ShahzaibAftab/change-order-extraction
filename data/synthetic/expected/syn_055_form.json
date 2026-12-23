@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form planted inconsistency: line_items",
+  "fields": {
+    "project_name": "Westlake Transit Hub",
+    "contract_number": "C-2023-037",
+    "change_order_number": "17",
+    "amount": 1686.0,
+    "schedule_impact_days": 4,
+    "approval_status": null,
+    "date": "2024-12-12",
+    "requested_by": {
+      "any_of": [
+        "Architect - Lumen Architecture",
+        "Lumen Architecture",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "card reader",
+        "access control"
+      ]
+    }
+  },
+  "expect_needs_review": true
+}

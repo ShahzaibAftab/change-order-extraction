@@ -1,0 +1,15 @@
+{
+  "note": "Terse field note. Date has no year -> null (never guess the year). No project, contract number or schedule -> null.",
+  "fields": {
+    "project_name": null,
+    "contract_number": null,
+    "change_order_number": "12",
+    "date": null,
+    "requested_by": {"any_of": ["M. Ortiz", "super, M. Ortiz", "M. Ortiz (superintendent)"]},
+    "description": {"keywords": ["outlet", "break"]},
+    "amount": 850.00,
+    "schedule_impact_days": null,
+    "approval_status": "pending"
+  },
+  "expect_needs_review": true
+}

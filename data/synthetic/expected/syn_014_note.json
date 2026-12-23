@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Pine Hollow Water Treatment Plant Upgrade",
+    "contract_number": "24-9544",
+    "change_order_number": "13",
+    "amount": -1431.0,
+    "schedule_impact_days": 0,
+    "approval_status": "rejected",
+    "date": "2024-06-24",
+    "requested_by": {
+      "any_of": [
+        "Owner (Northgate Unified School District)",
+        "Northgate Unified School District",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "painting",
+        "elevation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

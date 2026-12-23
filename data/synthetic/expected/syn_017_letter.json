@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Fairview Distribution Center",
+    "contract_number": "25-5530",
+    "change_order_number": "30",
+    "amount": -239387.0,
+    "schedule_impact_days": 0,
+    "approval_status": "rejected",
+    "date": "2025-09-27",
+    "requested_by": {
+      "any_of": [
+        "Architect - Field & Frame Design",
+        "Field & Frame Design",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "canopy",
+        "delete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

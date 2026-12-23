@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form planted inconsistency: sums",
+  "fields": {
+    "project_name": "Two Rivers Bridge Rehabilitation",
+    "contract_number": "25-1049",
+    "change_order_number": "17",
+    "amount": 122768.0,
+    "schedule_impact_days": 10,
+    "approval_status": "approved",
+    "date": "2025-02-20",
+    "requested_by": {
+      "any_of": [
+        "Owner (City of Granite Falls)",
+        "City of Granite Falls",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": true
+}

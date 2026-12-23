@@ -1,0 +1,42 @@
+{
+  "project_name": {
+    "value": "Riverside Community Health Center - Phase 2",
+    "confidence": 0.99
+  },
+  "contract_number": {
+    "value": "RCH-2024-117",
+    "confidence": 0.99
+  },
+  "change_order_number": {
+    "value": "004",
+    "confidence": 0.99
+  },
+  "date": {
+    "value": "2025-03-14",
+    "confidence": 0.99
+  },
+  "requested_by": {
+    "value": "Owner (Franklin County Health District)",
+    "confidence": 0.99
+  },
+  "description": {
+    "value": "Furnish and install four (4) additional exam room sinks with associated domestic water, waste and vent piping in rooms 214-217 per ASI-07 and revised sheet P-201",
+    "confidence": 0.99
+  },
+  "amount": {
+    "value": 18750.0,
+    "confidence": 0.99
+  },
+  "schedule_impact_days": {
+    "value": 5,
+    "confidence": 0.99
+  },
+  "approval_status": {
+    "value": null,
+    "confidence": 0.28
+  },
+  "needs_review": true,
+  "review_reasons": [
+    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
+  ]
+}

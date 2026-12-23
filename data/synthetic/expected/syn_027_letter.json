@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Harborview Medical Clinic Fit-Out",
+    "contract_number": "K-2021-122",
+    "change_order_number": "34",
+    "amount": -1934.0,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": null,
+    "requested_by": {
+      "any_of": [
+        "Owner (Lincoln Technical College)",
+        "Lincoln Technical College",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "canopy",
+        "delete"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

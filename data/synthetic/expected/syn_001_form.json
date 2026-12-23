@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form (OCR-damaged labels)",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": null,
+    "change_order_number": "21",
+    "amount": 101670.0,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2025-01-30",
+    "requested_by": {
+      "any_of": [
+        "Architect - Ortega Lin Architects",
+        "Ortega Lin Architects",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "access door",
+        "fire"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

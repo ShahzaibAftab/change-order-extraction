@@ -1,0 +1,20 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Oak Park Middle School HVAC Replacement",
+    "contract_number": "OPM-3895",
+    "change_order_number": "10",
+    "amount": 30938.07,
+    "schedule_impact_days": 10,
+    "approval_status": "pending",
+    "date": "2023-08-01",
+    "requested_by": null,
+    "description": {
+      "keywords": [
+        "storm drain",
+        "inlet"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

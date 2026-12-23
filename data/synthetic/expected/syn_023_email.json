@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Silver Lake Aquatic Center",
+    "contract_number": "SLA-3578",
+    "change_order_number": "25",
+    "amount": 57298.0,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2023-01-03",
+    "requested_by": {
+      "any_of": [
+        "Owner (Lincoln Technical College)",
+        "Lincoln Technical College",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "sprinkler",
+        "mezzanine"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

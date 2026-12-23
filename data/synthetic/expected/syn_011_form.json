@@ -1,0 +1,24 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Mesa Verde Senior Apartments",
+    "contract_number": "24-1997",
+    "change_order_number": "14",
+    "amount": 0.0,
+    "schedule_impact_days": 30,
+    "approval_status": null,
+    "date": "2024-01-15",
+    "requested_by": {
+      "any_of": [
+        "Ironwood Builders, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "casework",
+        "sink"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

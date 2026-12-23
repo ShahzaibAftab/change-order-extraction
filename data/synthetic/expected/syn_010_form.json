@@ -1,0 +1,24 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": null,
+    "change_order_number": "21",
+    "amount": -7309.09,
+    "schedule_impact_days": 0,
+    "approval_status": null,
+    "date": "2025-06-17",
+    "requested_by": {
+      "any_of": [
+        "Ironwood Builders, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "panel",
+        "relocat"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

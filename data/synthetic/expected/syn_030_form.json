@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Bayfront Hotel Tower B",
+    "contract_number": "GC-2023-690",
+    "change_order_number": "3",
+    "amount": 40771.12,
+    "schedule_impact_days": null,
+    "approval_status": "pending",
+    "date": "2023-03-17",
+    "requested_by": {
+      "any_of": [
+        "Owner (Elm Street Housing Partners LP)",
+        "Elm Street Housing Partners LP",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "led",
+        "fixture"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

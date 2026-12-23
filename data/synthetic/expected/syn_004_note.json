@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Copper Canyon Fire Station No. 4",
+    "contract_number": "CCF-2748",
+    "change_order_number": "8",
+    "amount": 51984.0,
+    "schedule_impact_days": 4,
+    "approval_status": null,
+    "date": "2024-04-29",
+    "requested_by": {
+      "any_of": [
+        "Carlos Mendes, Silver Lake Parks & Recreation",
+        "Carlos Mendes",
+        "Silver Lake Parks & Recreation"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "casework",
+        "sink"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

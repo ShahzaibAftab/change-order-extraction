@@ -1,0 +1,16 @@
+CHANGE ORDER REQUEST - RESPONSE
+
+Project Name: Oakmont Medical Office Building
+Contract No.: 2024-OMB-112
+COR No.: 15
+Date of Request: 05/02/2025
+Requested by: Brightline Mechanical, Inc.
+
+Request: Additional cost to furnish and install an upsized curb adapter for
+rooftop unit RTU-3 and the associated roof structural reinforcement.
+Requested amount: $6,200.00          Requested time: 2 days
+
+OWNER/ARCHITECT RESPONSE (05/09/2025):
+REJECTED. The curb adapter and reinforcement are shown on S-401 detail 7 and
+specified in Section 23 74 13, and are therefore included in the base contract
+scope. No change to Contract Sum or Contract Time.

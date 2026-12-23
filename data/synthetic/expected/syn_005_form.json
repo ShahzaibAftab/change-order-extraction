@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Old Mill Lofts Adaptive Reuse",
+    "contract_number": "GC-2023-339",
+    "change_order_number": "18",
+    "amount": 116181.0,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2023-04-28",
+    "requested_by": {
+      "any_of": [
+        "Maria Chen, Lincoln Technical College",
+        "Maria Chen",
+        "Lincoln Technical College"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "bollard",
+        "light"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

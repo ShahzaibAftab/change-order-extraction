@@ -1,0 +1,20 @@
+{
+  "note": "synthetic form planted inconsistency: sums",
+  "fields": {
+    "project_name": "Bayfront Hotel Tower B",
+    "contract_number": "BHT-6575",
+    "change_order_number": "12",
+    "amount": 1033.0,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2024-06-21",
+    "requested_by": null,
+    "description": {
+      "keywords": [
+        "panel",
+        "relocat"
+      ]
+    }
+  },
+  "expect_needs_review": true
+}

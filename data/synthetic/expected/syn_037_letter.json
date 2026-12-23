@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": null,
+    "contract_number": "24-7984",
+    "change_order_number": "34",
+    "amount": -89148.41,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2024-06-04",
+    "requested_by": {
+      "any_of": [
+        "Architect - Lumen Architecture",
+        "Lumen Architecture",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "solar",
+        "conduit"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

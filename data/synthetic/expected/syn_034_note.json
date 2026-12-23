@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Two Rivers Bridge Rehabilitation",
+    "contract_number": "CN-2024-312",
+    "change_order_number": "27",
+    "amount": 0.0,
+    "schedule_impact_days": 21,
+    "approval_status": "approved",
+    "date": "2025-05-24",
+    "requested_by": {
+      "any_of": [
+        "Owner (Mesa Verde Living, Inc.)",
+        "Mesa Verde Living, Inc.",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

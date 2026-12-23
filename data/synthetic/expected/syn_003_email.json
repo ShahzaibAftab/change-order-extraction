@@ -1,0 +1,20 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "St. Brendan Parish Hall Renovation",
+    "contract_number": "23-8032",
+    "change_order_number": "32",
+    "amount": 59455.0,
+    "schedule_impact_days": 0,
+    "approval_status": null,
+    "date": "2023-06-30",
+    "requested_by": null,
+    "description": {
+      "keywords": [
+        "card reader",
+        "access control"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

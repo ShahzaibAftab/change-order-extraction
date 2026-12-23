@@ -1,0 +1,26 @@
+{
+  "note": "synthetic email (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Lincoln Tech Campus Building 3",
+    "contract_number": "LTC-3313",
+    "change_order_number": "23",
+    "amount": 165699.28,
+    "schedule_impact_days": null,
+    "approval_status": "approved",
+    "date": "2025-04-20",
+    "requested_by": {
+      "any_of": [
+        "Architect - Lumen Architecture",
+        "Lumen Architecture",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "led",
+        "fixture"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

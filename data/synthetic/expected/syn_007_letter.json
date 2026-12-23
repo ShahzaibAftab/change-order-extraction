@@ -1,0 +1,24 @@
+{
+  "note": "synthetic letter",
+  "fields": {
+    "project_name": "Two Rivers Bridge Rehabilitation",
+    "contract_number": "TRB-5505",
+    "change_order_number": "24",
+    "amount": 58729.33,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2024-06-25",
+    "requested_by": {
+      "any_of": [
+        "Meridian Build Group"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "partition",
+        "phenolic"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,24 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Kingsbridge Library Branch",
+    "contract_number": "KLB-9703",
+    "change_order_number": "8",
+    "amount": -175171.66,
+    "schedule_impact_days": 0,
+    "approval_status": "approved",
+    "date": "2025-11-08",
+    "requested_by": {
+      "any_of": [
+        "Ironwood Builders, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "painting",
+        "elevation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

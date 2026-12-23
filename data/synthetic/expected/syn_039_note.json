@@ -1,0 +1,26 @@
+{
+  "note": "synthetic note",
+  "fields": {
+    "project_name": "Pine Hollow Water Treatment Plant Upgrade",
+    "contract_number": "PHW-5654",
+    "change_order_number": "20",
+    "amount": 161744.0,
+    "schedule_impact_days": 21,
+    "approval_status": "pending",
+    "date": "2023-03-10",
+    "requested_by": {
+      "any_of": [
+        "Owner (Diocese of Wexford)",
+        "Diocese of Wexford",
+        "Owner"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "backflow",
+        "irrigation"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

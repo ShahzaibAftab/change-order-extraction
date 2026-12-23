@@ -1,0 +1,24 @@
+{
+  "note": "synthetic email",
+  "fields": {
+    "project_name": "Westlake Transit Hub",
+    "contract_number": "24-3380",
+    "change_order_number": "25",
+    "amount": 93281.0,
+    "schedule_impact_days": 30,
+    "approval_status": "approved",
+    "date": "2024-04-21",
+    "requested_by": {
+      "any_of": [
+        "Ironwood Builders, Inc."
+      ]
+    },
+    "description": {
+      "keywords": [
+        "casework",
+        "sink"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

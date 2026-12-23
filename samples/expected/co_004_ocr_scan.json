@@ -1,0 +1,15 @@
+{
+  "note": "OCR output: O/0 and l/1 confusions in labels and in the date (11/O4/2024). Line items include a subtotal and a markup line. Unsigned, explicitly 'submitted for approval'.",
+  "fields": {
+    "project_name": {"any_of": ["Westerville Public Library Renovation", "Westerville Public Library Renovati0n"]},
+    "contract_number": "WPL-23-0056",
+    "change_order_number": "9",
+    "date": "2024-11-04",
+    "requested_by": {"any_of": ["Westerville Library Board", "Westerville Library Board (via ASI #3)"]},
+    "description": {"keywords": ["receptacle", "circuit", "teen"]},
+    "amount": 5058.35,
+    "schedule_impact_days": 3,
+    "approval_status": "pending"
+  },
+  "expect_needs_review": null
+}

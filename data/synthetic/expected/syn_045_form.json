@@ -1,0 +1,26 @@
+{
+  "note": "synthetic form",
+  "fields": {
+    "project_name": "Marina Bay Parking Structure",
+    "contract_number": "C-2024-641",
+    "change_order_number": "20",
+    "amount": -30818.0,
+    "schedule_impact_days": null,
+    "approval_status": "rejected",
+    "date": "2024-12-24",
+    "requested_by": {
+      "any_of": [
+        "Maria Chen, Lincoln Technical College",
+        "Maria Chen",
+        "Lincoln Technical College"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "solar",
+        "conduit"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}

@@ -1,0 +1,26 @@
+{
+  "note": "synthetic letter (OCR-damaged labels)",
+  "fields": {
+    "project_name": "Pine Hollow Water Treatment Plant Upgrade",
+    "contract_number": null,
+    "change_order_number": "15",
+    "amount": 7515.37,
+    "schedule_impact_days": 0,
+    "approval_status": "rejected",
+    "date": "2023-02-11",
+    "requested_by": {
+      "any_of": [
+        "Architect - Ortega Lin Architects",
+        "Ortega Lin Architects",
+        "Architect"
+      ]
+    },
+    "description": {
+      "keywords": [
+        "card reader",
+        "access control"
+      ]
+    }
+  },
+  "expect_needs_review": null
+}
