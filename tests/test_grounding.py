@@ -58,3 +58,10 @@ def test_short_ids_are_matched_as_tokens_not_substrings():
 
 def test_null_values_are_trivially_grounded():
     assert g("amount", None, None) == VERIFIED
+
+
+def test_schedule_in_weeks_grounds_as_days():
+    doc = "Contract Time: extended by two (2) weeks."
+    sq = squash(doc)
+    assert ground("schedule_impact_days", 14, doc, doc, sq) == VERIFIED
+    assert ground("schedule_impact_days", 2, doc, doc, sq) == QUOTE_ONLY

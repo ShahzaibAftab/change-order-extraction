@@ -1,49 +1,39 @@
 {
   "project_name": {
     "value": null,
-    "confidence": 0.12
+    "confidence": 0.99
   },
   "contract_number": {
     "value": null,
-    "confidence": 0.26
+    "confidence": 0.99
   },
   "change_order_number": {
-    "value": "CO 12",
+    "value": "12",
     "confidence": 0.99
   },
   "date": {
     "value": null,
-    "confidence": 0.27
+    "confidence": 0.99
   },
   "requested_by": {
-    "value": null,
-    "confidence": 0.21
+    "value": "M. Ortiz",
+    "confidence": 0.99
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "Add (2) duplex outlets in break room",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 850.0,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
     "value": null,
-    "confidence": 0.61
+    "confidence": 0.99
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.28
+    "value": "pending",
+    "confidence": 0.99
   },
-  "needs_review": true,
-  "review_reasons": [
-    "project_name: confidence 0.12 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "contract_number: confidence 0.26 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "date: confidence 0.27 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "requested_by: confidence 0.21 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "amount: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "schedule_impact_days: confidence 0.61 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

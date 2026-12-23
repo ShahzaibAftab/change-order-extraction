@@ -14,6 +14,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from .grounding import source_lines
 from .normalize import squash
 
 MAX_ABS_AMOUNT = 50_000_000.0      # larger than any single CO we expect; configurable
@@ -23,6 +24,12 @@ FUTURE_DATE_SLACK = timedelta(days=60)
 AMOUNT_TOLERANCE = 1.00            # dollars; rounding in source documents
 LARGE_CO_FRACTION = 0.5            # |amount| > 50% of prior contract sum is unusual
 
+# Words that make an amount an estimate rather than a firm price.
+_ESTIMATE_WORDS = re.compile(
+    r"\b(?:approx(?:imately|\.)?|estimated?|est\.|roughly|not[\s-]+to[\s-]+exceed|nte|tbd|to\s+be\s+determined"
+    r"|subject\s+to\s+(?:final|change|confirmation|pricing|review|verification|adjustment)|budgetary"
+    r"|rough\s+order\s+of\s+magnitude)\b|\b(?:about|around|up\s+to)\s+\$"
+)
 _NEG_WORDS = re.compile(r"\b(?:decrease[ds]?|deduct(?:ion|ive|ed)?|credit(?:ed)?|reduc(?:e|ed|tion)|less)\b")
 _POS_WORDS = re.compile(r"\b(?:increase[ds]?|add(?:s|ed|ition|itional)?|extra)\b")
 
@@ -40,7 +47,7 @@ def _money(v: float) -> str:
 
 
 def check(values: dict[str, Any], context: dict[str, Any], evidence: dict[str, str | None],
-          *, today: date | None = None) -> list[Issue]:
+          *, doc_text: str = "", today: date | None = None) -> list[Issue]:
     today = today or date.today()
     issues: list[Issue] = []
     amount = values.get("amount")
@@ -91,6 +98,19 @@ def check(values: dict[str, Any], context: dict[str, Any], evidence: dict[str, s
             issues.append(Issue("amount_sign", f"amount is positive but its source text reads as a decrease/credit: {evidence['amount']!r}", ("amount",)))
         elif amount < 0 and _POS_WORDS.search(ev) and not (neg_lang or marked_neg):
             issues.append(Issue("amount_sign", f"amount is negative but its source text reads as an increase: {evidence['amount']!r}", ("amount",)))
+
+    # An estimate is extracted as stated but always goes to a human. The value
+    # itself may be exactly right, so confidence is not capped.
+    around = source_lines(evidence.get("amount"), doc_text) or evidence.get("amount") or ""
+    if amount is not None and (m := _ESTIMATE_WORDS.search(squash(around))):
+        issues.append(Issue("amount_is_estimate", f"amount is stated as an estimate ({m.group(0)!r}): {around.strip()!r}",
+                            ("amount",), caps_confidence=False))
+
+    months = context.get("schedule_in_months")
+    if months:
+        detail = "no day count was extracted" if days is None else f"{days} days is a conversion, not stated"
+        issues.append(Issue("schedule_in_months", f"time change is stated in months ({months!r}); a month is not a fixed number of days, {detail}",
+                            ("schedule_impact_days",)))
 
     return issues
 

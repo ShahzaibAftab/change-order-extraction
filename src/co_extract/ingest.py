@@ -11,6 +11,8 @@ from pathlib import Path
 from .normalize import clean_text
 
 log = logging.getLogger(__name__)
+# pypdf logs recoverable parse problems as warnings; we report outcomes ourselves.
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 # Below this many non-whitespace characters per page we assume the PDF is a
 # scan with no text layer (OCR is out of scope; see README).
@@ -18,7 +20,9 @@ MIN_CHARS_PER_PAGE = 40
 
 
 class IngestError(Exception):
-    """The input could not be read at all."""
+    """The input does not exist (a usage error). Unreadable files are not
+    errors: they become an empty Document with a warning, so the pipeline
+    still emits one schema-valid object (all null, needs_review) per input."""
 
 
 @dataclass
@@ -45,7 +49,8 @@ def load(path: str) -> Document:
     if data[:5] == b"%PDF-" or p.suffix.lower() == ".pdf":
         return from_pdf_bytes(data, source=str(p))
     if b"\x00" in data[:4096]:
-        raise IngestError(f"{path} looks like a binary file, not a PDF or text document")
+        return Document(text="", source=str(p), kind="unknown",
+                        warnings=["file is neither a PDF nor a text document; nothing could be extracted"])
     return from_text(data.decode("utf-8", errors="replace"), source=str(p))
 
 
@@ -54,19 +59,20 @@ def from_text(text: str, source: str = "<text>") -> Document:
 
 
 def from_pdf_bytes(data: bytes, source: str = "<pdf>") -> Document:
-    try:
-        from pypdf import PdfReader
-        from pypdf.errors import PdfReadError
-    except ImportError as exc:  # pragma: no cover - dependency is pinned
-        raise IngestError("pypdf is required to read PDFs") from exc
+    from pypdf import PdfReader
+
+    def unreadable(why: str) -> Document:
+        return Document(text="", source=source, kind="pdf", pages=0,
+                        warnings=[f"PDF could not be read ({why}); nothing could be extracted"])
 
     try:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
             try:
-                reader.decrypt("")
-            except Exception as exc:
-                raise IngestError(f"{source} is encrypted") from exc
+                if not reader.decrypt(""):
+                    return unreadable("password-protected")
+            except Exception:
+                return unreadable("encrypted")
         pages_text = []
         for page in reader.pages:
             try:
@@ -76,8 +82,8 @@ def from_pdf_bytes(data: bytes, source: str = "<pdf>") -> Document:
             except Exception:  # some PDFs break the layout extractor
                 txt = page.extract_text() or ""
             pages_text.append(txt)
-    except PdfReadError as exc:
-        raise IngestError(f"could not parse PDF {source}: {exc}") from exc
+    except Exception as exc:  # pypdf raises a variety of errors on damaged files
+        return unreadable(f"damaged or not a PDF: {exc}")
 
     doc = Document(
         text=clean_text("\n\n".join(pages_text)),

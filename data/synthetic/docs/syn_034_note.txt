@@ -2,5 +2,5 @@ CO 27 / Two Rivers Bridge Rehabilitation / dated May 24, 2025
 Upgrade restroom partitions from powder-coated steel to solid phenolic - $0
 req by: Owner (Mesa Verde Living, Inc.)
 contract CN-2024-312
-Time Extension: 21 days
+Time Extension: 3 weeks
 status: approved

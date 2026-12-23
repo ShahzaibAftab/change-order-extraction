@@ -1,7 +1,7 @@
 {
   "project_name": {
-    "value": null,
-    "confidence": 0.12
+    "value": "Aurora Ridge Senior Living - Memory Care Wing",
+    "confidence": 0.92
   },
   "contract_number": {
     "value": "ARSL-0922",
@@ -12,36 +12,28 @@
     "confidence": 0.99
   },
   "date": {
-    "value": null,
-    "confidence": 0.27
+    "value": "2025-03-03",
+    "confidence": 0.99
   },
   "requested_by": {
-    "value": null,
-    "confidence": 0.21
+    "value": "Aurora Ridge Senior Living",
+    "confidence": 0.99
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "upgrades the specified nurse call system to the wireless platform with resident wander management in all 24 memory care suites",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 31200.0,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
     "value": 14,
     "confidence": 0.99
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.28
+    "value": "pending",
+    "confidence": 0.72
   },
-  "needs_review": true,
-  "review_reasons": [
-    "project_name: confidence 0.12 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "date: confidence 0.27 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "requested_by: confidence 0.21 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "amount: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

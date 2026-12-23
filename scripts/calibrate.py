@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from co_extract.cli import build_extractor  # noqa: E402
 from co_extract.confidence import DEFAULT_CALIBRATION, Calibrator, build_table  # noqa: E402
 from co_extract.evaluation import run_set  # noqa: E402
-from co_extract.llm import PROMPT_VERSION, LLMConfig  # noqa: E402
+from co_extract.llm import PROMPT_VERSION  # noqa: E402
 
 
 def key_mode(key: str) -> str:
@@ -41,15 +41,20 @@ def main() -> int:
 
     llm = build_extractor(args.mode)
     mode = "llm" if llm else "rules"
-    docs = run_set(args.docs, args.expected, llm=llm, calibrator=Calibrator(),
-                   on_doc=lambda d: print(f"  {d.stem}", file=sys.stderr))
+    try:
+        docs = run_set(args.docs, args.expected, llm=llm, calibrator=Calibrator(),
+                       on_doc=lambda d: print(f"  {d.stem}", file=sys.stderr),
+                       require_llm=True)
+    except RuntimeError as exc:
+        print(f"error: LLM call failed, stopping so the fallback is not scored as LLM output: {exc}\n"
+              "Responses so far are cached; re-run to resume.", file=sys.stderr)
+        return 1
     records = [(f.field, f.profile, f.correct) for d in docs for f in d.fields
                if not f.profile.startswith("none|") and key_mode(f.profile) == mode]
-    cfg = LLMConfig.from_env()
     run_meta = {
         "fitted_on": f"{args.docs} ({len(docs)} documents, {len(records)} fields)",
         "date": date.today().isoformat(),
-        "model": cfg.model if (llm and cfg) else None,
+        "model": llm.config.model if llm else None,
         "prompt_version": PROMPT_VERSION if llm else None,
     }
     new = build_table(records, run_meta)

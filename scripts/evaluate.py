@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from co_extract.cli import build_extractor  # noqa: E402
 from co_extract.confidence import Calibrator  # noqa: E402
 from co_extract.evaluation import metrics, report_markdown, run_set  # noqa: E402
-from co_extract.llm import PROMPT_VERSION, LLMConfig  # noqa: E402
+from co_extract.llm import PROMPT_VERSION  # noqa: E402
 from co_extract.pipeline import DEFAULT_REVIEW_THRESHOLD  # noqa: E402
 
 
@@ -34,14 +34,19 @@ def main() -> int:
 
     llm = build_extractor(args.mode)
     cal = Calibrator() if args.calibration == "none" else Calibrator.load(args.calibration)
-    docs = run_set(args.docs, args.expected, llm=llm, calibrator=cal, threshold=args.threshold,
-                   on_doc=lambda d: print(f"  {d.stem}: {d.n_wrong} wrong, needs_review={d.output['needs_review']}", file=sys.stderr))
+    try:
+        docs = run_set(args.docs, args.expected, llm=llm, calibrator=cal, threshold=args.threshold,
+                       on_doc=lambda d: print(f"  {d.stem}: {d.n_wrong} wrong, needs_review={d.output['needs_review']}", file=sys.stderr),
+                       require_llm=True)
+    except RuntimeError as exc:
+        print(f"error: LLM call failed, stopping so the fallback is not scored as LLM output: {exc}\n"
+              "Responses so far are cached; re-run to resume.", file=sys.stderr)
+        return 1
     m = metrics(docs, args.threshold)
-    cfg = LLMConfig.from_env()
     meta = {
         "docs": args.docs,
         "mode": "llm" if llm else "rules-only",
-        "model": cfg.model if (llm and cfg) else None,
+        "model": llm.config.model if llm else None,
         "prompt_version": PROMPT_VERSION if llm else None,
         "calibration": "priors only" if args.calibration == "none" else (args.calibration or "calibration/calibration.json"),
         "calibration_fitted_on": cal.meta.get("fitted_on"),

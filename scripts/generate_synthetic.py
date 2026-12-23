@@ -164,6 +164,10 @@ def schedule_text(days: int | None, rng: random.Random, doc: Doc) -> str | None:
                 f"The Contract Time will be increased by {n} days.", f"Schedule impact: {n} working days"]
         if words:
             opts.append(f"The Contract Time will be increased by {words} ({n}) days.")
+        if n % 7 == 0 and rng.random() < 0.6:  # same duration stated in weeks
+            w = n // 7
+            return rng.choice([f"The Contract Time will be extended by {NUM_WORDS.get(w, w)} ({w}) week{'s' if w > 1 else ''}.",
+                               f"{doc.label('Time Extension')}: {w} week{'s' if w > 1 else ''}"])
         return rng.choice(opts)
     return rng.choice([f"The Contract Time will be decreased by {n} days.", f"{doc.label('Schedule Impact')}: -{n} days"])
 
@@ -314,7 +318,11 @@ def render_email(t: dict, rng: random.Random, doc: Doc, planted: dict) -> None:
         body.append("This is pending owner review; do not proceed yet.")
     body.append(f"Scope: {t['description']}.")
     amt = t["amount"]
-    body.append(f"Price: {money(amt, rng.choice(['paren', 'minus'])) if amt < 0 else money(amt, 'plain')}{' (credit)' if amt < 0 else ''}.")
+    hedge = ""
+    if amt > 0 and rng.random() < 0.35:
+        hedge = rng.choice(["approximately ", "est. ", "not to exceed "])
+        planted.update(estimate=True, applied=True)
+    body.append(f"Price: {hedge}{money(amt, rng.choice(['paren', 'minus'])) if amt < 0 else money(amt, 'plain')}{' (credit)' if amt < 0 else ''}.")
     if t["contract_number"]:
         body.append(f"Contract #: {t['contract_number']}")
     if t["requested_by"]:
@@ -328,6 +336,9 @@ def render_email(t: dict, rng: random.Random, doc: Doc, planted: dict) -> None:
 def render_note(t: dict, rng: random.Random, doc: Doc, planted: dict) -> None:
     amt = t["amount"]
     price = money(amt, "minus") if amt < 0 else money(amt, "nocents")
+    if amt > 0 and rng.random() < 0.35:
+        price = rng.choice(["approx. ", "about ", "NTE "]) + price
+        planted.update(estimate=True, applied=True)
     parts = [f"CO {t['change_order_number']}"]
     if t["project_name"]:
         parts.append(t["project_name"])

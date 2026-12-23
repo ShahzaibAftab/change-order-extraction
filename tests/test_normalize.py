@@ -68,7 +68,9 @@ def test_find_dates_in_order_without_double_counting():
 
 @pytest.mark.parametrize("raw,expected", [
     (5, 5), ("+5", 5), ("-3", -3), ("14 calendar days", 14), ("3 working days", 3),
-    (4.0, 4), (4.5, None), ("two weeks", None), ("TBD", None), (None, None),
+    (4.0, 4), (4.5, None), ("TBD", None), (None, None),
+    ("two weeks", 14), ("two (2) weeks", 14), ("-1 week", -7), ("twenty-one days", 21),
+    ("3 months", None),   # a month is not a fixed number of days: never converted
 ])
 def test_parse_days(raw, expected):
     assert parse_days(raw) == expected
@@ -111,3 +113,9 @@ def test_status_evidence_words_handle_signatures_and_negation():
     assert status_words_in("Signed: Dr. A. Mensah, Superintendent") == {"approved"}
     assert status_words_in("not signed by owner") == {"pending"}
     assert status_words_in("Change order not approved") == {"rejected"}
+
+
+def test_day_counts_respect_units():
+    assert find_day_counts("extended by two (2) weeks") == {14}   # not 2
+    assert find_day_counts("extended by three (3) months") == set()
+    assert find_day_counts("Days: 4") == {4}                      # bare table cell kept

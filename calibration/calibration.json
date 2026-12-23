@@ -6,20 +6,58 @@
    "model": null,
    "prompt_version": null
   },
-  "fitted_on": "rules: data/synthetic/docs (60 documents, 540 fields)"
+  "fitted_on": "rules: data/synthetic/docs (60 documents, 540 fields); llm: data/synthetic/docs (60 documents, 540 fields)",
+  "llm": {
+   "fitted_on": "data/synthetic/docs (60 documents, 540 fields)",
+   "date": "2026-12-23",
+   "model": "openai/gpt-oss-120b",
+   "prompt_version": "2026-12-23.2"
+  }
  },
  "pooled": {
+  "llm|null|-|both_null|-": {
+   "n": 38,
+   "correct": 38
+  },
+  "llm|value|verified|agree|high": {
+   "n": 313,
+   "correct": 313
+  },
+  "llm|value|verified|agree|medium": {
+   "n": 1,
+   "correct": 1
+  },
+  "llm|value|verified|single|high": {
+   "n": 186,
+   "correct": 183
+  },
+  "llm|value|verified|single|medium": {
+   "n": 2,
+   "correct": 1
+  },
   "rules|null|-|solo|-": {
-   "n": 225,
+   "n": 226,
    "correct": 42
   },
   "rules|value|-|solo|-": {
-   "n": 315,
-   "correct": 315
+   "n": 314,
+   "correct": 314
   }
  },
  "per_field": {
   "amount": {
+   "llm|value|verified|agree|high": {
+    "n": 26,
+    "correct": 26
+   },
+   "llm|value|verified|single|high": {
+    "n": 33,
+    "correct": 33
+   },
+   "llm|value|verified|single|medium": {
+    "n": 1,
+    "correct": 1
+   },
    "rules|null|-|solo|-": {
     "n": 34,
     "correct": 0
@@ -30,16 +68,36 @@
    }
   },
   "approval_status": {
+   "llm|null|-|both_null|-": {
+    "n": 8,
+    "correct": 8
+   },
+   "llm|value|verified|agree|high": {
+    "n": 31,
+    "correct": 31
+   },
+   "llm|value|verified|single|high": {
+    "n": 21,
+    "correct": 21
+   },
    "rules|null|-|solo|-": {
-    "n": 27,
+    "n": 29,
     "correct": 8
    },
    "rules|value|-|solo|-": {
-    "n": 33,
-    "correct": 33
+    "n": 31,
+    "correct": 31
    }
   },
   "change_order_number": {
+   "llm|value|verified|agree|high": {
+    "n": 53,
+    "correct": 53
+   },
+   "llm|value|verified|single|high": {
+    "n": 7,
+    "correct": 7
+   },
    "rules|null|-|solo|-": {
     "n": 7,
     "correct": 0
@@ -50,6 +108,18 @@
    }
   },
   "contract_number": {
+   "llm|null|-|both_null|-": {
+    "n": 5,
+    "correct": 5
+   },
+   "llm|value|verified|agree|high": {
+    "n": 42,
+    "correct": 42
+   },
+   "llm|value|verified|single|high": {
+    "n": 13,
+    "correct": 13
+   },
    "rules|null|-|solo|-": {
     "n": 18,
     "correct": 5
@@ -60,6 +130,18 @@
    }
   },
   "date": {
+   "llm|null|-|both_null|-": {
+    "n": 4,
+    "correct": 4
+   },
+   "llm|value|verified|agree|high": {
+    "n": 46,
+    "correct": 46
+   },
+   "llm|value|verified|single|high": {
+    "n": 10,
+    "correct": 10
+   },
    "rules|null|-|solo|-": {
     "n": 14,
     "correct": 4
@@ -70,6 +152,14 @@
    }
   },
   "description": {
+   "llm|value|verified|agree|high": {
+    "n": 23,
+    "correct": 23
+   },
+   "llm|value|verified|single|high": {
+    "n": 37,
+    "correct": 37
+   },
    "rules|null|-|solo|-": {
     "n": 37,
     "correct": 0
@@ -80,6 +170,18 @@
    }
   },
   "project_name": {
+   "llm|null|-|both_null|-": {
+    "n": 1,
+    "correct": 1
+   },
+   "llm|value|verified|agree|high": {
+    "n": 23,
+    "correct": 23
+   },
+   "llm|value|verified|single|high": {
+    "n": 36,
+    "correct": 33
+   },
    "rules|null|-|solo|-": {
     "n": 37,
     "correct": 4
@@ -90,6 +192,22 @@
    }
   },
   "requested_by": {
+   "llm|null|-|both_null|-": {
+    "n": 5,
+    "correct": 5
+   },
+   "llm|value|verified|agree|high": {
+    "n": 31,
+    "correct": 31
+   },
+   "llm|value|verified|single|high": {
+    "n": 23,
+    "correct": 23
+   },
+   "llm|value|verified|single|medium": {
+    "n": 1,
+    "correct": 0
+   },
    "rules|null|-|solo|-": {
     "n": 29,
     "correct": 6
@@ -100,13 +218,29 @@
    }
   },
   "schedule_impact_days": {
+   "llm|null|-|both_null|-": {
+    "n": 15,
+    "correct": 15
+   },
+   "llm|value|verified|agree|high": {
+    "n": 38,
+    "correct": 38
+   },
+   "llm|value|verified|agree|medium": {
+    "n": 1,
+    "correct": 1
+   },
+   "llm|value|verified|single|high": {
+    "n": 6,
+    "correct": 6
+   },
    "rules|null|-|solo|-": {
-    "n": 22,
+    "n": 21,
     "correct": 15
    },
    "rules|value|-|solo|-": {
-    "n": 38,
-    "correct": 38
+    "n": 39,
+    "correct": 39
    }
   }
  }

@@ -6,54 +6,14 @@ fallback, repair, caching) without a real API key.
 
 from __future__ import annotations
 
-import json
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-
 import pytest
 
-from co_extract.llm import LLMConfig, LLMError, LLMExtractor
+from co_extract.cli import calibration_note
+from co_extract.confidence import Calibrator
+from co_extract.llm import (DEFAULT_MODEL, PROMPT_VERSION, LLMConfig, LLMConfigError, LLMError,
+                            LLMExtractor, choose_model)
 
-from conftest import CO_002_FIELDS, llm_reply
-
-
-class FakeOpenAI:
-    def __init__(self):
-        self.requests: list[dict] = []
-        self.script: list[tuple[int, str]] = []
-        outer = self
-
-        class Handler(BaseHTTPRequestHandler):
-            def do_POST(self):  # noqa: N802
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                outer.requests.append({"path": self.path, "auth": self.headers.get("Authorization"), "body": body})
-                status, content = outer.script.pop(0) if outer.script else (500, "script exhausted")
-                if status == 200:
-                    payload = {"id": "chatcmpl-test", "object": "chat.completion", "created": 0, "model": body["model"],
-                               "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-                               "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
-                else:
-                    payload = {"error": {"message": content, "type": "invalid_request_error"}}
-                data = json.dumps(payload).encode()
-                self.send_response(status)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
-
-            def log_message(self, *args):
-                pass
-
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
-
-    @property
-    def base_url(self) -> str:
-        return f"http://127.0.0.1:{self.server.server_address[1]}/v1"
-
-    def close(self):
-        self.server.shutdown()
+from conftest import CO_002_FIELDS, FakeOpenAI, llm_reply
 
 
 @pytest.fixture
@@ -98,10 +58,23 @@ def test_two_bad_replies_raise(server):
         make(server).extract("doc")
 
 
-def test_auth_error_raises_llm_error(server):
+def test_auth_error_is_a_config_error(server):
     server.script = [(401, "invalid api key")]
-    with pytest.raises(LLMError, match="401"):
+    with pytest.raises(LLMConfigError, match="LLM_API_KEY"):
         make(server).extract("doc")
+
+
+def test_unknown_model_is_a_config_error(server):
+    server.script = [(404, "The model `nope` does not exist")]
+    with pytest.raises(LLMConfigError, match="LLM_MODEL"):
+        make(server).extract("doc")
+
+
+def test_server_error_is_transient_not_config(server):
+    server.script = [(500, "boom")] * 3  # the SDK retries 5xx twice
+    with pytest.raises(LLMError) as info:
+        make(server).extract("doc")
+    assert not isinstance(info.value, LLMConfigError)
 
 
 def test_cache_avoids_second_call(server, tmp_path):
@@ -121,3 +94,45 @@ def test_config_from_env(monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "m")
     cfg = LLMConfig.from_env()
     assert (cfg.api_key, cfg.base_url, cfg.model) == ("k", "https://example.invalid/v1", "m")
+
+
+GROQ_LIKE = ["allam-2-7b", "whisper-large-v3", "meta-llama/llama-prompt-guard-2-86m",
+             "openai/gpt-oss-20b", "openai/gpt-oss-120b", "canopylabs/orpheus-v1-english"]
+OPENAI_LIKE = ["gpt-4o-mini-transcribe", "gpt-4o-mini-tts", "gpt-4o-mini", "gpt-4.1", "text-embedding-3-small"]
+
+
+def test_choose_model_prefers_the_calibrated_model_then_the_default():
+    assert choose_model(GROQ_LIKE) == "openai/gpt-oss-120b"          # provider prefix ignored
+    assert choose_model(OPENAI_LIKE) == "gpt-4o-mini"                # not the -tts / -transcribe variants
+    assert choose_model(["gpt-4.1-mini", "gpt-5-mini", "gpt-5"]) == "gpt-5-mini"
+    assert choose_model(["whisper-large-v3", "llama-3.3-70b-versatile"]) == "llama-3.3-70b-versatile"
+    assert choose_model(["whisper-large-v3", "text-embedding-3-small"]) is None
+    assert choose_model([]) is None
+
+
+def test_unset_model_is_chosen_from_the_endpoint(server):
+    # Reviewers may set only LLM_API_KEY and LLM_BASE_URL: ask the endpoint instead of assuming gpt-4o-mini.
+    server.models = GROQ_LIKE
+    ext = LLMExtractor(LLMConfig(api_key="sk-test-123", base_url=server.base_url, timeout=5))
+    assert ext.config.model == "openai/gpt-oss-120b"
+    server.script = [(200, llm_reply(CO_002_FIELDS))]
+    ext.extract("Change Order 11 ...")
+    assert server.requests[0]["body"]["model"] == "openai/gpt-oss-120b"
+
+
+def test_unset_model_falls_back_when_the_endpoint_cannot_list(server):
+    ext = LLMExtractor(LLMConfig(api_key="sk-test-123", base_url=server.base_url, timeout=5))
+    assert ext.config.model == DEFAULT_MODEL
+
+
+def test_calibration_note_when_model_or_prompt_differs():
+    def ext(model):
+        return LLMExtractor(LLMConfig(api_key="k", model=model), client=object())
+
+    fitted = Calibrator({"meta": {"llm": {"model": "openai/gpt-oss-120b", "prompt_version": PROMPT_VERSION}}})
+    assert calibration_note(None, fitted) is None                    # rules-only: nothing to say
+    assert calibration_note(ext("gpt-oss-120b"), fitted) is None     # same model on another host
+    assert "approximate" in calibration_note(ext("gpt-4o-mini"), fitted)
+    stale = Calibrator({"meta": {"llm": {"model": "openai/gpt-oss-120b", "prompt_version": "old"}}})
+    assert "approximate" in calibration_note(ext("openai/gpt-oss-120b"), stale)
+    assert "priors" in calibration_note(ext("gpt-4o-mini"), Calibrator())

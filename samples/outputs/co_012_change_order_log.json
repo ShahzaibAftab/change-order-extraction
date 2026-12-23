@@ -1,50 +1,39 @@
 {
   "project_name": {
-    "value": null,
-    "confidence": 0.12
+    "value": "Harbor View Apartments - Building C",
+    "confidence": 0.92
   },
   "contract_number": {
-    "value": null,
-    "confidence": 0.26
+    "value": "HV-2023-88",
+    "confidence": 0.99
   },
   "change_order_number": {
-    "value": null,
-    "confidence": 0.07
+    "value": "05",
+    "confidence": 0.99
   },
   "date": {
-    "value": null,
-    "confidence": 0.27
+    "value": "2024-11-18",
+    "confidence": 0.99
   },
   "requested_by": {
     "value": null,
-    "confidence": 0.21
+    "confidence": 0.99
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "Add fire caulking at unit demising walls",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 3420.0,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
-    "value": null,
-    "confidence": 0.61
+    "value": 0,
+    "confidence": 0.99
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.28
+    "value": "approved",
+    "confidence": 0.99
   },
-  "needs_review": true,
-  "review_reasons": [
-    "project_name: confidence 0.12 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "contract_number: confidence 0.26 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "change_order_number: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "date: confidence 0.27 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "requested_by: confidence 0.21 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "amount: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "schedule_impact_days: confidence 0.61 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

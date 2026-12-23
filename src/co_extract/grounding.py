@@ -64,6 +64,25 @@ def locate(evidence: str | None, doc_squashed: str) -> bool:
     return matched / len(ev) >= FUZZY_MIN
 
 
+def source_lines(evidence: str | None, doc_text: str) -> str | None:
+    """The full document line(s) containing ``evidence`` (whitespace/case-insensitive).
+
+    Used to read the words around a quote, e.g. "approximately" just before
+    an amount the model quoted without it.
+    """
+    if not evidence:
+        return None
+    tokens = re.findall(r"\S+", evidence)
+    if not tokens:
+        return None
+    m = re.search(r"\s+".join(map(re.escape, tokens)), doc_text, re.I)
+    if not m:
+        return None
+    start = doc_text.rfind("\n", 0, m.start()) + 1
+    end = doc_text.find("\n", m.end())
+    return doc_text[start : end if end != -1 else len(doc_text)]
+
+
 def value_consistent(field: str, value: Any, evidence: str, doc_text: str) -> bool:
     """Can ``value`` be read off ``evidence`` (or, for names/ids, the document)?"""
     if value is None:

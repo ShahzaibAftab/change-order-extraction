@@ -1,0 +1,39 @@
+{
+  "project_name": {
+    "value": "Maple Grove Transit Center",
+    "confidence": 0.99
+  },
+  "contract_number": {
+    "value": "MGT-2025-031",
+    "confidence": 0.99
+  },
+  "change_order_number": {
+    "value": "18",
+    "confidence": 0.99
+  },
+  "date": {
+    "value": "2025-09-09",
+    "confidence": 0.99
+  },
+  "requested_by": {
+    "value": "City of Maple Grove, Public Works Dept.",
+    "confidence": 0.99
+  },
+  "description": {
+    "value": "Relocate the bus canopy foundations 6 feet east to clear the newly discovered 12\" water main (RFI-112). Includes re-survey, revised footing excavation and anchor bolt layout.",
+    "confidence": 0.99
+  },
+  "amount": {
+    "value": 7500.0,
+    "confidence": 0.77
+  },
+  "schedule_impact_days": {
+    "value": 14,
+    "confidence": 0.99
+  },
+  "approval_status": {
+    "value": "pending",
+    "confidence": 0.99
+  },
+  "needs_review": true
+}

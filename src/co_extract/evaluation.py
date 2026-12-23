@@ -43,6 +43,21 @@ def matches(field_name: str, pred: Any, spec: Any) -> bool:
     return same_value(field_name, pred, spec)
 
 
+def _gold_is_null(spec: Any) -> bool:
+    if isinstance(spec, dict) and "any_of" in spec:
+        return all(_gold_is_null(s) for s in spec["any_of"])
+    return spec is None
+
+
+def error_kind(pred: Any, spec: Any) -> str:
+    """Classify a WRONG field: invented / missed / wrong_value."""
+    if pred is None:
+        return "missed"          # the document has it; we returned null
+    if _gold_is_null(spec):
+        return "invented"        # the document doesn't have it; we returned a value
+    return "wrong_value"         # both have a value; ours is wrong
+
+
 @dataclass
 class FieldRecord:
     doc: str
@@ -86,11 +101,21 @@ def run_set(
     threshold: float = DEFAULT_REVIEW_THRESHOLD,
     today: date | None = None,
     on_doc: Callable[[DocRecord], None] | None = None,
+    require_llm: bool = False,
 ) -> list[DocRecord]:
+    """Run the pipeline over every labelled document.
+
+    ``require_llm`` stops at the first document where the LLM call failed and
+    the pipeline fell back to rules: in a calibration or evaluation run that
+    result would be scored as LLM-mode evidence and quietly skew the numbers.
+    Cached responses make a re-run resume where this one stopped.
+    """
     out = []
     for doc_path, gold_path in find_pairs(docs_dir, expected_dir):
         gold = json.loads(gold_path.read_text())
         output, trace = run(load(str(doc_path)), llm=llm, calibrator=calibrator, threshold=threshold, today=today)
+        if require_llm and llm is not None and trace.get("mode") != "llm":
+            raise RuntimeError(f"{doc_path.name}: {'; '.join(trace.get('review_reasons', [])) or trace.get('mode')}")
         rec = DocRecord(doc_path.name, output, trace, gold)
         for fname, spec in gold.get("fields", {}).items():
             pred = output[fname]["value"]
@@ -146,6 +171,14 @@ def metrics(docs: list[DocRecord], threshold: float = DEFAULT_REVIEW_THRESHOLD) 
                                 "mean_confidence": sum(f.confidence for f in fr) / len(fr)}
         m["per_field"] = per_field
         wrong = [f for f in recs if not f.correct]
+        kinds = [error_kind(f.pred, f.gold) for f in wrong]
+        m["errors_by_kind"] = {k: kinds.count(k) for k in ("invented", "missed", "wrong_value")}
+        gold_null = [f for f in recs if _gold_is_null(f.gold)]
+        m["gold_null_fields"] = len(gold_null)
+        m["gold_null_returned_null"] = sum(f.pred is None for f in gold_null)
+        gold_val = [f for f in recs if not _gold_is_null(f.gold)]
+        m["gold_value_fields"] = len(gold_val)
+        m["gold_value_correct"] = sum(f.correct for f in gold_val)
         flagged_docs = {d.stem for d in docs if d.output["needs_review"]}
         m["wrong_fields"] = len(wrong)
         m["wrong_fields_below_threshold"] = sum(f.confidence < threshold for f in wrong)
@@ -184,7 +217,12 @@ def report_markdown(title: str, docs: list[DocRecord], m: dict[str, Any], meta: 
             f"| expected calibration error (ECE, lower is better) | {m['ece']:.3f} |",
             f"| Brier score (lower is better) | {m['brier']:.3f} |",
             f"| AUROC: confidence separates right from wrong (0.5 = chance) | {_fmt(m['auroc'])} |",
+            f"| fields present in the document, extracted correctly | {m['gold_value_correct']} / {m['gold_value_fields']} |",
+            f"| fields absent from the document, returned as null | {m['gold_null_returned_null']} / {m['gold_null_fields']} |",
             f"| wrong fields | {m['wrong_fields']} |",
+            f"| ...**invented** (a value where the document has none) | **{m['errors_by_kind']['invented']}** |",
+            f"| ...missed (null where the document has a value) | {m['errors_by_kind']['missed']} |",
+            f"| ...wrong value (both have a value, ours differs) | {m['errors_by_kind']['wrong_value']} |",
             f"| ...with confidence below review threshold | {m['wrong_fields_below_threshold']} |",
             f"| ...in documents flagged needs_review | {m['wrong_fields_in_flagged_docs']} |",
             f"| **silent errors** (wrong field in an unflagged document) | **{len(m['silent_errors'])}** |",

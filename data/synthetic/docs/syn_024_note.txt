@@ -1,0 +1,5 @@
+CO 10 / Oak Park Middle School HVAC Replacement / dated 08/01/2023
+Replace damaged storm drain inlet discovered during excavation at Grid D/4 - $30,938.07
+contract OPM-3895
+The Contract Time will be increased by 10 days.
+status: pending
