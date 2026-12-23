@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from co_extract.cli import build_extractor  # noqa: E402
 from co_extract.confidence import Calibrator  # noqa: E402
 from co_extract.evaluation import metrics, report_markdown, run_set  # noqa: E402
-from co_extract.llm import PROMPT_VERSION, LLMConfig  # noqa: E402
+from co_extract.llm import PROMPT_VERSION  # noqa: E402
 from co_extract.pipeline import DEFAULT_REVIEW_THRESHOLD  # noqa: E402
 
 
@@ -43,11 +43,10 @@ def main() -> int:
               "Responses so far are cached; re-run to resume.", file=sys.stderr)
         return 1
     m = metrics(docs, args.threshold)
-    cfg = LLMConfig.from_env()
     meta = {
         "docs": args.docs,
         "mode": "llm" if llm else "rules-only",
-        "model": cfg.model if (llm and cfg) else None,
+        "model": llm.config.model if llm else None,
         "prompt_version": PROMPT_VERSION if llm else None,
         "calibration": "priors only" if args.calibration == "none" else (args.calibration or "calibration/calibration.json"),
         "calibration_fitted_on": cal.meta.get("fitted_on"),

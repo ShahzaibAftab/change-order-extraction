@@ -40,6 +40,7 @@ class FakeOpenAI:
     def __init__(self):
         self.requests: list[dict] = []
         self.script: list[tuple[int, str]] = []
+        self.models: list[str] | None = None  # GET /models; None -> 404 (endpoint can't list)
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -53,6 +54,20 @@ class FakeOpenAI:
                                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
                 else:
                     payload = {"error": {"message": content, "type": "invalid_request_error"}}
+                data = json.dumps(payload).encode()
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def do_GET(self):  # noqa: N802
+                if self.path.endswith("/models") and outer.models is not None:
+                    status = 200
+                    payload = {"object": "list", "data": [{"id": m, "object": "model", "created": 0, "owned_by": "x"}
+                                                          for m in outer.models]}
+                else:
+                    status, payload = 404, {"error": {"message": "not found", "type": "invalid_request_error"}}
                 data = json.dumps(payload).encode()
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")

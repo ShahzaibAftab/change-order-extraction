@@ -18,7 +18,7 @@ import sys
 
 from .confidence import Calibrator
 from .ingest import IngestError, load
-from .llm import LLMConfig, LLMConfigError, LLMError, LLMExtractor
+from .llm import PROMPT_VERSION, LLMConfig, LLMConfigError, LLMError, LLMExtractor
 from .pipeline import DEFAULT_REVIEW_THRESHOLD, run
 
 
@@ -35,6 +35,23 @@ def build_extractor(mode: str) -> LLMExtractor | None:
         return LLMExtractor(config)
     except LLMError as exc:
         raise SystemExit(f"error: {exc}") from exc
+
+
+def calibration_note(llm: LLMExtractor | None, calibrator: Calibrator) -> str | None:
+    """A one-line warning when LLM-mode confidence was fitted on another model or prompt."""
+    if llm is None:
+        return None
+    fit = calibrator.meta.get("llm")
+    if not isinstance(fit, dict) or not fit.get("model"):
+        return "no LLM calibration is fitted, so LLM-mode confidence comes from priors (run `make calibrate`)"
+
+    def tail(model: str | None) -> str:
+        return str(model).rsplit("/", 1)[-1].lower()
+
+    if tail(fit["model"]) != tail(llm.config.model) or fit.get("prompt_version") != PROMPT_VERSION:
+        return (f"confidence calibration was fitted on {fit['model']} (prompt {fit.get('prompt_version')}); "
+                f"scores for {llm.config.model} are approximate until `make calibrate` is run")
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,8 +76,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        output, trace = run(doc, llm=build_extractor(args.mode), calibrator=Calibrator.load(args.calibration),
-                            threshold=args.threshold)
+        llm = build_extractor(args.mode)
+        calibrator = Calibrator.load(args.calibration)
+        note = calibration_note(llm, calibrator)
+        if note and not args.quiet:
+            print(f"note: {note}", file=sys.stderr)
+        output, trace = run(doc, llm=llm, calibrator=calibrator, threshold=args.threshold)
     except LLMConfigError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 3

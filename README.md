@@ -13,7 +13,7 @@ nine fields, each `{"value", "confidence"}`, plus `needs_review`.
 ## Quick start
 
 ```bash
-cp .env.example .env          # set LLM_API_KEY, LLM_BASE_URL, LLM_MODEL (any OpenAI-compatible API)
+cp .env.example .env          # set LLM_API_KEY and LLM_BASE_URL (any OpenAI-compatible API); LLM_MODEL optional
 make extract FILE=samples/docs/co_002_credit_table.pdf
 make extract FILE=- < some_pasted_change_order.txt        # pasted text on stdin
 ```
@@ -25,7 +25,7 @@ Only the JSON goes to stdout; review reasons and warnings go to stderr, so the o
 |---|---|---|
 | `LLM_API_KEY` | none | enables the LLM path; without it the pipeline runs rules-only and says so on stderr |
 | `LLM_BASE_URL` | `https://api.openai.com/v1` | any OpenAI-compatible endpoint (OpenRouter, Together, Groq, vLLM, Ollama, ...) |
-| `LLM_MODEL` | `gpt-4o-mini` | |
+| `LLM_MODEL` | chosen from the endpoint | if unset, the pipeline lists the endpoint's models and uses `gpt-oss-120b` (the model the confidence table was fitted on), else `gpt-4o-mini`, else another chat model; the choice is printed on stderr. With a different model than the table's, stderr also says the scores are approximate until `make calibrate` |
 | `LLM_CACHE_DIR` | none | caches raw responses by (endpoint, model, prompt version, text); `make samples`/`calibrate`/`eval` use `.cache/llm` |
 | `LLM_MAX_RETRIES` | `2` | SDK retries for rate limits, 5xx and timeouts (honours `Retry-After`); batch targets use 8 |
 
@@ -118,7 +118,7 @@ field's confidence at 0.45. So does any field below the review threshold (defaul
 | target | |
 |---|---|
 | `make extract FILE=...` | one document → JSON on stdout |
-| `make test` | 126 tests: parsers, grounding, validation, rules precision on every labelled document, pipeline behaviour with scripted LLM replies, batch runs stopping when the LLM falls back, the HTTP client against a fake OpenAI-compatible server (auth/404/5xx/JSON-mode/repair/cache), CLI exit codes and stdout contract, schema strictness |
+| `make test` | 130 tests: parsers, grounding, validation, rules precision on every labelled document, pipeline behaviour with scripted LLM replies, batch runs stopping when the LLM falls back, model choice when `LLM_MODEL` is unset, the HTTP client against a fake OpenAI-compatible server (auth/404/5xx/JSON-mode/repair/cache), CLI exit codes and stdout contract, schema strictness |
 | `make samples` | re-run all `samples/docs/*` → `samples/outputs/*.json` |
 | `make calibrate` | fit the confidence table on the synthetic labelled set → `calibration/calibration.json` |
 | `make eval` | score the held-out samples (calibrated and priors-only) and the synthetic set → `eval/*.md` |
