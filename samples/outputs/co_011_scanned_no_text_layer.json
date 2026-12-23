@@ -35,8 +35,5 @@
     "value": null,
     "confidence": 0.1
   },
-  "needs_review": true,
-  "review_reasons": [
-    "PDF has no usable text layer (likely a scanned image); OCR is not supported, so nothing could be extracted"
-  ]
+  "needs_review": true
 }

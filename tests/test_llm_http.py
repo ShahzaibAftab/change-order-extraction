@@ -6,54 +6,11 @@ fallback, repair, caching) without a real API key.
 
 from __future__ import annotations
 
-import json
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-
 import pytest
 
-from co_extract.llm import LLMConfig, LLMError, LLMExtractor
+from co_extract.llm import LLMConfig, LLMConfigError, LLMError, LLMExtractor
 
-from conftest import CO_002_FIELDS, llm_reply
-
-
-class FakeOpenAI:
-    def __init__(self):
-        self.requests: list[dict] = []
-        self.script: list[tuple[int, str]] = []
-        outer = self
-
-        class Handler(BaseHTTPRequestHandler):
-            def do_POST(self):  # noqa: N802
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                outer.requests.append({"path": self.path, "auth": self.headers.get("Authorization"), "body": body})
-                status, content = outer.script.pop(0) if outer.script else (500, "script exhausted")
-                if status == 200:
-                    payload = {"id": "chatcmpl-test", "object": "chat.completion", "created": 0, "model": body["model"],
-                               "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
-                               "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}
-                else:
-                    payload = {"error": {"message": content, "type": "invalid_request_error"}}
-                data = json.dumps(payload).encode()
-                self.send_response(status)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
-
-            def log_message(self, *args):
-                pass
-
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
-        self.thread.start()
-
-    @property
-    def base_url(self) -> str:
-        return f"http://127.0.0.1:{self.server.server_address[1]}/v1"
-
-    def close(self):
-        self.server.shutdown()
+from conftest import CO_002_FIELDS, FakeOpenAI, llm_reply
 
 
 @pytest.fixture
@@ -98,10 +55,23 @@ def test_two_bad_replies_raise(server):
         make(server).extract("doc")
 
 
-def test_auth_error_raises_llm_error(server):
+def test_auth_error_is_a_config_error(server):
     server.script = [(401, "invalid api key")]
-    with pytest.raises(LLMError, match="401"):
+    with pytest.raises(LLMConfigError, match="LLM_API_KEY"):
         make(server).extract("doc")
+
+
+def test_unknown_model_is_a_config_error(server):
+    server.script = [(404, "The model `nope` does not exist")]
+    with pytest.raises(LLMConfigError, match="LLM_MODEL"):
+        make(server).extract("doc")
+
+
+def test_server_error_is_transient_not_config(server):
+    server.script = [(500, "boom")] * 3  # the SDK retries 5xx twice
+    with pytest.raises(LLMError) as info:
+        make(server).extract("doc")
+    assert not isinstance(info.value, LLMConfigError)
 
 
 def test_cache_avoids_second_call(server, tmp_path):

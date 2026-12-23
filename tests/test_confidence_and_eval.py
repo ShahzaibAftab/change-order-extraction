@@ -1,5 +1,5 @@
 from co_extract.confidence import SMOOTHING_K, Calibrator, Profile, build_table, prior
-from co_extract.evaluation import matches
+from co_extract.evaluation import error_kind, matches
 
 
 def p(**kw):
@@ -41,3 +41,11 @@ def test_gold_matching_rules():
     assert matches("description", "Relocate three floor drains in Kitchen 108", {"keywords": ["floor drain", "relocat", "kitchen"]})
     assert not matches("description", "Add outlets", {"keywords": ["floor drain", "relocat", "kitchen"]})
     assert matches("change_order_number", "CO-007", "7")
+
+
+def test_error_kinds():
+    assert error_kind("X-1", None) == "invented"
+    assert error_kind("approved", {"any_of": [None]}) == "invented"
+    assert error_kind(None, 100.0) == "missed"
+    assert error_kind(90.0, 100.0) == "wrong_value"
+    assert error_kind("approved", {"any_of": ["pending", None]}) == "wrong_value"

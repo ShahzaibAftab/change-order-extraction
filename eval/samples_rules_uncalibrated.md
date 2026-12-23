@@ -13,42 +13,47 @@
 
 | metric | value |
 |---|---|
-| documents | 12 |
-| scored fields | 87 |
-| field accuracy | 65.5% |
-| mean confidence | 0.681 |
-| expected calibration error (ECE, lower is better) | 0.250 |
-| Brier score (lower is better) | 0.152 |
-| AUROC: confidence separates right from wrong (0.5 = chance) | 0.895 |
-| wrong fields | 30 |
-| ...with confidence below review threshold | 30 |
-| ...in documents flagged needs_review | 30 |
+| documents | 13 |
+| scored fields | 96 |
+| field accuracy | 67.7% |
+| mean confidence | 0.690 |
+| expected calibration error (ECE, lower is better) | 0.249 |
+| Brier score (lower is better) | 0.144 |
+| AUROC: confidence separates right from wrong (0.5 = chance) | 0.908 |
+| fields present in the document, extracted correctly | 56 / 87 |
+| fields absent from the document, returned as null | 9 / 9 |
+| wrong fields | 31 |
+| ...**invented** (a value where the document has none) | **0** |
+| ...missed (null where the document has a value) | 31 |
+| ...wrong value (both have a value, ours differs) | 0 |
+| ...with confidence below review threshold | 31 |
+| ...in documents flagged needs_review | 31 |
 | **silent errors** (wrong field in an unflagged document) | **0** |
-| documents flagged needs_review | 11 / 12 |
-| documents with any error that were flagged | 8 / 8 |
-| documents that must be flagged (gold) and were | 5 / 5 |
+| documents flagged needs_review | 12 / 13 |
+| documents with any error that were flagged | 9 / 9 |
+| documents that must be flagged (gold) and were | 6 / 6 |
 
 ## Reliability (is a 0.9 right 90% of the time?)
 
 | confidence bin | fields | mean confidence | actual accuracy |
 |---|---|---|---|
 | 0.00-0.50 | 1 | 0.450 | 1.000 |
-| 0.50-0.70 | 40 | 0.550 | 0.250 |
-| 0.80-0.90 | 46 | 0.800 | 1.000 |
+| 0.50-0.70 | 41 | 0.550 | 0.244 |
+| 0.80-0.90 | 54 | 0.800 | 1.000 |
 
 ## Per field
 
 | field | n | accuracy | mean confidence |
 |---|---|---|---|
-| project_name | 10 | 80.0% | 0.725 |
-| contract_number | 10 | 90.0% | 0.725 |
-| change_order_number | 10 | 80.0% | 0.725 |
-| date | 9 | 77.8% | 0.717 |
-| requested_by | 9 | 55.6% | 0.689 |
-| description | 9 | 44.4% | 0.661 |
-| amount | 10 | 50.0% | 0.615 |
-| schedule_impact_days | 10 | 70.0% | 0.675 |
-| approval_status | 10 | 40.0% | 0.600 |
+| project_name | 11 | 81.8% | 0.732 |
+| contract_number | 11 | 90.9% | 0.732 |
+| change_order_number | 11 | 81.8% | 0.732 |
+| date | 10 | 80.0% | 0.725 |
+| requested_by | 10 | 60.0% | 0.700 |
+| description | 10 | 50.0% | 0.675 |
+| amount | 11 | 45.5% | 0.609 |
+| schedule_impact_days | 11 | 72.7% | 0.686 |
+| approval_status | 11 | 45.5% | 0.618 |
 
 ## Per document
 
@@ -66,3 +71,4 @@
 | co_010_letter_many_amounts.pdf | project_name (`None`), date (`None`), requested_by (`None`), description (`None`), amount (`None`) | True | None |
 | co_011_scanned_no_text_layer.pdf | - | True | True |
 | co_012_change_order_log.txt | - | True | True |
+| co_013_weeks_and_estimate.txt | amount (`None`) | True | True |

@@ -240,8 +240,42 @@ NUMBER_WORDS = {
 }
 
 
+_TENS = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+_UNITS = "one|two|three|four|five|six|seven|eight|nine"
+_WORDS = "|".join(sorted((w for w in NUMBER_WORDS if w not in ("no", "none")), key=len, reverse=True))
+# a number as digits or words: "14", "fourteen", "twenty-one"
+NUM_ALT = rf"\d+|(?:{_TENS})[- ](?:{_UNITS})|{_WORDS}"
+# "fourteen (14) calendar days", "2 weeks", "three months"
+_DURATION_RE = re.compile(
+    rf"\b(?P<num>{NUM_ALT})\b(?:\s*\(\s*(?P<num2>\d+)\s*\))?(?:\s*(?:calendar|working|business))?\s*(?P<unit>days?|weeks?|wks?|months?)\b"
+)
+DAYS_PER_UNIT = {"d": 1, "w": 7}  # months: no fixed length -> never converted
+
+
+def number_value(token: str) -> int | None:
+    token = token.strip().lower().replace(" ", "-")
+    if token.isdigit():
+        return int(token)
+    if "-" in token:
+        tens, _, unit = token.partition("-")
+        if tens in NUMBER_WORDS and unit in NUMBER_WORDS:
+            return NUMBER_WORDS[tens] + NUMBER_WORDS[unit]
+        return None
+    return NUMBER_WORDS.get(token)
+
+
+def duration_to_days(n: int, unit: str | None) -> int | None:
+    """Convert ``n`` units to days. Weeks are exact (x7); months are not, so None."""
+    factor = DAYS_PER_UNIT.get((unit or "d")[0].lower())
+    return None if factor is None else n * factor
+
+
 def parse_days(value: Any) -> int | None:
-    """Parse a signed whole number of days from an LLM value."""
+    """Parse a signed whole number of days: 5, "+5", "14 calendar days", "two (2) weeks".
+
+    Weeks convert to days; months return None because a month is not a fixed
+    number of days (the caller flags it for review instead of guessing).
+    """
     if value is None or isinstance(value, bool):
         return None
     if isinstance(value, int):
@@ -249,23 +283,43 @@ def parse_days(value: Any) -> int | None:
     if isinstance(value, float):
         return int(value) if value.is_integer() else None
     s = clean_text(str(value)).strip().lower()
-    m = re.fullmatch(r"([+-])?\s*(\d+)(?:\s*(?:calendar|working|business)?\s*days?)?", s)
+    m = re.fullmatch(
+        rf"(?P<sign>[+-])?\s*(?P<num>{NUM_ALT})(?:\s*\(\s*(?P<num2>\d+)\s*\))?"
+        rf"(?:\s*(?:calendar|working|business))?(?:\s*(?P<unit>days?|weeks?|wks?|months?))?",
+        s,
+    )
     if not m:
         return None
-    n = int(m[2])
-    return -n if m[1] == "-" else n
+    n = int(m["num2"]) if m["num2"] else number_value(m["num"])
+    days = duration_to_days(n, m["unit"]) if n is not None else None
+    if days is None:
+        return None
+    return -days if m["sign"] == "-" else days
 
 
 def find_day_counts(text: str) -> set[int]:
-    """Numbers in ``text`` that could be a day count (digits or number words)."""
+    """Day counts that ``text`` supports, in days.
+
+    "two (2) weeks" supports 14, not 2; "3 months" supports nothing. Bare
+    numbers with no unit (e.g. a table cell) are kept as candidates.
+    """
     low = squash(text)
-    out = {int(n) for n in re.findall(r"\d+", low)}
-    for word, n in NUMBER_WORDS.items():
-        if re.search(rf"\b{word}\b", low):
+    out: set[int] = set()
+    consumed: list[tuple[int, int]] = []
+    for m in _DURATION_RE.finditer(low):
+        n = int(m["num2"]) if m["num2"] else number_value(m["num"])
+        days = duration_to_days(n, m["unit"]) if n is not None else None
+        if days is not None:
+            out.add(days)
+        consumed.append(m.span())
+    for m in re.finditer(rf"\b(?:{NUM_ALT})\b", low):
+        if any(s <= m.start() < e for s, e in consumed):
+            continue
+        n = number_value(m.group(0))
+        if n is not None:
             out.add(n)
-    # compound words: "twenty-one"
-    for tens, unit in re.findall(r"\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b", low):
-        out.add(NUMBER_WORDS[tens] + NUMBER_WORDS[unit])
+    if re.search(r"\b(?:no|none)\b", low):
+        out.add(0)
     return out
 
 

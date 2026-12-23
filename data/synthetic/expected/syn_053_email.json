@@ -1,5 +1,5 @@
 {
-  "note": "synthetic email",
+  "note": "synthetic email planted inconsistency: estimate",
   "fields": {
     "project_name": "Silver Lake Aquatic Center",
     "contract_number": "SLA-5835",
@@ -22,5 +22,5 @@
       ]
     }
   },
-  "expect_needs_review": null
+  "expect_needs_review": true
 }

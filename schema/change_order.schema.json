@@ -15,8 +15,7 @@
     "amount",
     "schedule_impact_days",
     "approval_status",
-    "needs_review",
-    "review_reasons"
+    "needs_review"
   ],
   "properties": {
     "project_name": {
@@ -85,13 +84,8 @@
       }
     },
     "needs_review": {
-      "description": "true when any validation check failed, any field confidence is below the review threshold, or the document could not be processed normally.",
+      "description": "true when any validation check failed, any field confidence is below the review threshold, or the document could not be processed normally. The reasons are written to stderr, not to this object.",
       "type": "boolean"
-    },
-    "review_reasons": {
-      "description": "Human-readable reasons needs_review is true. Empty when needs_review is false.",
-      "type": "array",
-      "items": { "type": "string" }
     }
   },
   "$defs": {

@@ -16,8 +16,8 @@ make extract FILE=samples/docs/co_002_credit_table.pdf
 make extract FILE=- < some_pasted_change_order.txt        # pasted text on stdin
 ```
 
-The first `make` call creates `.venv/` and installs dependencies (Python 3.10+).
-Only the JSON goes to stdout; warnings go to stderr, so the output can be piped.
+The first `make` call creates `.venv/` and installs dependencies (Python 3.10+; `make setup` does it explicitly).
+Only the JSON goes to stdout; review reasons and warnings go to stderr, so the output can be piped.
 
 | variable | default | |
 |---|---|---|
@@ -28,7 +28,14 @@ Only the JSON goes to stdout; warnings go to stderr, so the output can be piped.
 
 Options pass through `ARGS`: `make extract FILE=x.pdf ARGS="--explain --threshold 0.9"`.
 `--explain` prints per-field evidence, which extractor produced the value, the other
-extractor's value and the confidence profile to stderr. `--mode rules|llm|auto` forces a mode.
+extractor's value and the confidence profile to stderr. `--mode rules|llm|auto` forces a mode;
+`--quiet` drops the review reasons from stderr.
+
+| exit code | meaning |
+|---|---|
+| `0` | JSON printed. Check `needs_review`. A damaged, encrypted, image-only or empty file still prints one all-null object with `needs_review: true` |
+| `2` | usage error: file not found, bad arguments. Nothing on stdout |
+| `3` | LLM configuration error: rejected key, unknown model or URL, no quota. Nothing on stdout. Configuration problems fail loudly instead of silently degrading to rules-only output. Transient failures (timeouts, 5xx after retries) fall back to rules and flag the record |
 
 ## Output
 
@@ -46,18 +53,22 @@ rules extractor agreeing. (Produced by the test suite's scripted model reply; `d
   "amount":               {"value": -12480.0, "confidence": 0.97},
   "schedule_impact_days": {"value": 0, "confidence": 0.97},
   "approval_status":      {"value": "approved", "confidence": 0.97},
-  "needs_review": false,
-  "review_reasons": []
+  "needs_review": false
 }
 ```
 
+- The object is exactly the requested contract: nine `{value, confidence}` fields plus
+  `needs_review`, nothing else (`additionalProperties: false` throughout the schema).
 - `null` means "not in the document". It is never a guess: a value the pipeline cannot
   trace back to the document is withheld (and the review reason says what was withheld).
 - `amount`: positive increase, negative credit/deduct, `0` for a stated no-cost change.
-  `schedule_impact_days` likewise, `0` only when the document says there is no change.
+  `schedule_impact_days` likewise, `0` only when the document says there is no change;
+  weeks are converted (×7), months are not (a month has no fixed length) and are flagged.
   `date` is ISO `YYYY-MM-DD`; `approval_status` is `approved | pending | rejected | null`.
 - `confidence` is the estimated probability that the value (including a `null`) is correct.
-- `review_reasons` (an addition to the requested shape) says why `needs_review` is true.
+  A confidently-absent field is a `null` with *high* confidence, not 0.
+- Why `needs_review` is true is printed to stderr, one line per reason, e.g.
+  `line_items_mismatch: line items sum to $9,150.00 but the amount is $9,510.00`.
 
 Every output is validated against the schema before it is printed; a schema failure is
 treated as a bug and raises.
@@ -89,19 +100,21 @@ file ─► ingest ─┬─► LLM extractor (value + verbatim evidence quote +
 | `amount_sign` | a positive amount whose source text says credit/deduct/decrease or uses `( )`, or the reverse |
 | `amount_large_vs_contract` | \|amount\| > 50% of the prior contract sum |
 | `completion_dates_mismatch` | revised − original completion date = schedule impact |
+| `amount_is_estimate` | the amount's source line says approximately / estimated / not to exceed / subject to final pricing: extracted as stated, sent to review (confidence not capped: the number may be exactly right) |
+| `schedule_in_months` | the time change is stated in months: no day count is guessed, record sent to review |
 | ranges | \|amount\| ≤ $50M, \|days\| ≤ 730, 1990 ≤ date ≤ today + 60 days, CO number looks like an identifier |
-| document-level | not a change order; several change orders in one document; truncated input; no text layer; LLM failure (rules fallback) |
+| document-level | not a change order; several change orders in one document; truncated input; unreadable file or no text layer; transient LLM failure (rules fallback) |
 | required | `change_order_number`, `description`, `amount` missing → review even if confidently absent |
 
-A failed check sets `needs_review` and caps the implicated field's confidence at 0.45.
-So does any field below the review threshold (default 0.80).
+A failed check sets `needs_review` and (except `amount_is_estimate`) caps the implicated
+field's confidence at 0.45. So does any field below the review threshold (default 0.80).
 
 ## Make targets
 
 | target | |
 |---|---|
 | `make extract FILE=...` | one document → JSON on stdout |
-| `make test` | 105 tests: parsers, grounding, validation, rules precision, pipeline behaviour with scripted LLM replies, the HTTP client against a fake OpenAI-compatible server, CLI/Makefile contract, schema |
+| `make test` | 125 tests: parsers, grounding, validation, rules precision on every labelled document, pipeline behaviour with scripted LLM replies, the HTTP client against a fake OpenAI-compatible server (auth/404/5xx/JSON-mode/repair/cache), CLI exit codes and stdout contract, schema strictness |
 | `make samples` | re-run all `samples/docs/*` → `samples/outputs/*.json` |
 | `make calibrate` | fit the confidence table on the synthetic labelled set → `calibration/calibration.json` |
 | `make eval` | score the held-out samples (calibrated and priors-only) and the synthetic set → `eval/*.md` |
@@ -113,7 +126,7 @@ So does any field below the review threshold (default 0.80).
 ```
 schema/change_order.schema.json   published output schema
 src/co_extract/                   pipeline (cli, ingest, llm, rules, normalize, grounding, validate, confidence, pipeline, evaluation)
-samples/docs/                     12 hand-written documents, each targeting a failure mode (5 PDF, 7 text)
+samples/docs/                     13 hand-written documents, each targeting a failure mode (5 PDF, 8 text)
 samples/expected/                 gold labels (held out: never used for fitting)
 samples/outputs/                  committed pipeline outputs
 data/synthetic/                   60 generated, labelled documents used to fit calibration

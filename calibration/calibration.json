@@ -10,12 +10,12 @@
  },
  "pooled": {
   "rules|null|-|solo|-": {
-   "n": 225,
+   "n": 226,
    "correct": 42
   },
   "rules|value|-|solo|-": {
-   "n": 315,
-   "correct": 315
+   "n": 314,
+   "correct": 314
   }
  },
  "per_field": {
@@ -31,12 +31,12 @@
   },
   "approval_status": {
    "rules|null|-|solo|-": {
-    "n": 27,
+    "n": 29,
     "correct": 8
    },
    "rules|value|-|solo|-": {
-    "n": 33,
-    "correct": 33
+    "n": 31,
+    "correct": 31
    }
   },
   "change_order_number": {
@@ -101,12 +101,12 @@
   },
   "schedule_impact_days": {
    "rules|null|-|solo|-": {
-    "n": 22,
+    "n": 21,
     "correct": 15
    },
    "rules|value|-|solo|-": {
-    "n": 38,
-    "correct": 38
+    "n": 39,
+    "correct": 39
    }
   }
  }

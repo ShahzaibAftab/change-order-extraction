@@ -1,7 +1,12 @@
 """Command line: ``python -m co_extract FILE`` prints the result JSON to stdout.
 
-Only the JSON goes to stdout; warnings and ``--explain`` output go to stderr,
-so the command can be piped.
+Only the JSON goes to stdout; review reasons, warnings and ``--explain``
+output go to stderr, so the command can be piped.
+
+Exit codes:
+  0  JSON printed (check needs_review; an unreadable document is all-null + needs_review)
+  2  usage error: file not found, bad arguments
+  3  LLM configuration error (bad key, unknown model/URL, no quota); nothing printed
 """
 
 from __future__ import annotations
@@ -13,7 +18,7 @@ import sys
 
 from .confidence import Calibrator
 from .ingest import IngestError, load
-from .llm import LLMConfig, LLMError, LLMExtractor
+from .llm import LLMConfig, LLMConfigError, LLMError, LLMExtractor
 from .pipeline import DEFAULT_REVIEW_THRESHOLD, run
 
 
@@ -41,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
                     help=f"fields below this confidence set needs_review (default {DEFAULT_REVIEW_THRESHOLD})")
     ap.add_argument("--calibration", help="calibration table to use (default calibration/calibration.json)")
     ap.add_argument("--explain", action="store_true", help="print per-field evidence and signals to stderr")
+    ap.add_argument("-q", "--quiet", action="store_true", help="do not print review reasons to stderr")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, stream=sys.stderr,
@@ -52,10 +58,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    output, trace = run(doc, llm=build_extractor(args.mode), calibrator=Calibrator.load(args.calibration),
-                        threshold=args.threshold)
+    try:
+        output, trace = run(doc, llm=build_extractor(args.mode), calibrator=Calibrator.load(args.calibration),
+                            threshold=args.threshold)
+    except LLMConfigError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 3
     json.dump(output, sys.stdout, indent=2, ensure_ascii=False)
     sys.stdout.write("\n")
+    sys.stdout.flush()
+    if output["needs_review"] and not args.quiet:
+        reasons = trace.get("review_reasons", [])
+        print(f"needs_review: {len(reasons)} reason(s)", file=sys.stderr)
+        for r in reasons:
+            print(f"  - {r}", file=sys.stderr)
     if args.explain:
         print(json.dumps(trace, indent=2, ensure_ascii=False, default=str), file=sys.stderr)
     return 0

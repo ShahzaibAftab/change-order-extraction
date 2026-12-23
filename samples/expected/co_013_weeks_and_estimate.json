@@ -1,0 +1,15 @@
+{
+  "note": "Time stated in weeks (two weeks = 14 days, not 2). Amount is only an estimate ('approximately', 'subject to final pricing'): extracted as stated, but the record must be flagged.",
+  "fields": {
+    "project_name": "Maple Grove Transit Center",
+    "contract_number": "MGT-2025-031",
+    "change_order_number": "18",
+    "date": "2025-09-09",
+    "requested_by": {"any_of": ["City of Maple Grove, Public Works Dept.", "City of Maple Grove", "City of Maple Grove Public Works"]},
+    "description": {"keywords": ["canopy", "foundation", "relocat"]},
+    "amount": 7500.00,
+    "schedule_impact_days": 14,
+    "approval_status": "pending"
+  },
+  "expect_needs_review": true
+}

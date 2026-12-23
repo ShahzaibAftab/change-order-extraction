@@ -9,8 +9,8 @@ Two independent extractors whose errors are uncorrelated, then checks that need 
    It also returns context used only for cross-checks: contract sum before/after, line items,
    and original/revised completion dates. The prompt sets explicit policies for the ambiguous
    cases (which date, which amount, requests vs approved orders, blank signature lines).
-2. **Rules extractor.** Label and phrase regexes tuned for precision, not recall. On all 72
-   labelled documents it never returned a wrong value: 361 of 361 non-null values correct
+2. **Rules extractor.** Label and phrase regexes tuned for precision, not recall. On all 73
+   labelled documents it never returned a wrong value: 369 of 369 non-null values correct
    (enforced by a test), but it misses many fields. It serves as the second opinion and the
    no-key fallback.
 3. **Grounding.** Is the quote actually in the document (whitespace-insensitive, with a
@@ -19,8 +19,12 @@ Two independent extractors whose errors are uncorrelated, then checks that need 
    a guess" is enforced rather than just requested in the prompt.
 4. **Validation.** Ranges plus cross-field rules: before + amount = after, line items sum to
    the total, amount sign agrees with credit/deduct wording, completion-date delta = schedule
-   days, and implausibly large changes. Failures force review and cap the implicated field
-   at 0.45.
+   days, and implausibly large changes. Estimated amounts ("approximately", "not to exceed")
+   and time stated in months (no fixed length, so never converted) also go to review.
+   Failures force review and cap the implicated field at 0.45.
+5. **Exact output contract.** stdout carries only the nine `{value, confidence}` fields and
+   `needs_review`. The schema forbids anything else. The reasons for review go to stderr,
+   and evidence and signals are available with `--explain`.
 
 ## Why the confidence scores mean something
 
@@ -38,23 +42,28 @@ The evidence is out-of-sample. The table is fitted on 60 generated, labelled doc
 for fitting. Each hand-written document targets a failure mode: credit in parentheses, an
 email thread with distractor numbers, OCR damage, line items that don't add up, a time-only
 change with dates instead of days, a rejected request, a terse field note, a pay application
-that isn't a change order, a letter with five dollar amounts, a scanned PDF, and a change
-order log.
+that isn't a change order, a letter with five dollar amounts, a scanned PDF, a change order
+log, and a change stated in weeks with an estimated price.
 
 Held-out results, **rules-only mode** (the outputs committed here were produced without a
 model key):
 
 | | priors only | calibrated |
 |---|---|---|
-| expected calibration error | 0.250 | **0.053** |
-| Brier score | 0.152 | **0.091** |
-| AUROC (confidence ranks right above wrong) | 0.89 | **0.93** |
+| expected calibration error | 0.249 | **0.051** |
+| Brier score | 0.144 | **0.083** |
+| AUROC (confidence ranks right above wrong) | 0.91 | **0.95** |
 | silent errors (wrong field in an unflagged doc) | 0 | **0** |
 
-Fields at 0.99 were right 46/46 times. Fields under 0.5 averaged 0.16 confidence and were
-right 25% of the time. Every document with an error was flagged (8/8), and so was every
-document that must be flagged (5/5). Rules-only accuracy is only 65%, which is why it flags
-11 of 12 documents. That is the honest result without a model, and the confidence says so.
+Fields at 0.99 were right 54/54 times. Fields under 0.5 averaged 0.16 confidence and were
+right 24% of the time. Every document with an error was flagged (9/9), and so was every
+document that must be flagged (6/6).
+
+The errors that remain are all misses. Of 96 scored fields, **0 values were invented** (a
+value where the document has none: 9 of 9 absent fields came back null) and **0 were wrong
+values**. All 31 errors are fields left null that the document does state. That is why
+rules-only accuracy is only 68% and 12 of 13 documents are flagged. It is the honest result
+without a model, and the confidence says so.
 
 **Not yet measured: LLM mode.** The LLM path is covered by tests (scripted replies, plus the
 real HTTP client against a fake OpenAI-compatible server). Until `make calibrate` runs with
@@ -84,6 +93,14 @@ the scores are trusted in production.
   disagree.
 - **Multiple change orders in one document.** The first one is extracted and the document
   flagged. This works in LLM mode only; rules-only mode cannot detect it.
+- **Estimates and months.** An estimated or not-to-exceed amount is extracted as the stated
+  number and sent to review. Time stated in months is never turned into days and is sent
+  to review. Weeks are converted (×7).
+- **Bad input and bad configuration.** A damaged, encrypted, empty or image-only file still
+  produces one schema-valid, all-null object flagged for review. A rejected key, unknown
+  model or URL, or exhausted quota exits with code 3 and a clear message instead of quietly
+  producing rules-only output. Timeouts and 5xx errors (after retries with backoff) fall
+  back to rules and flag the record.
 - **OCR repairs.** Values the model corrects ("11/O4/2024" → 2024-11-04) are not verifiable
   against the text, so they score lower and usually go to review. This is by design.
 - **Limits.** Text over 60k characters is truncated (flagged). Currency is assumed to be

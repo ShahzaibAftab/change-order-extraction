@@ -18,6 +18,18 @@ def test_contract_sum_sentence_with_direction():
     assert v["schedule_impact_days"] == 7
 
 
+def test_weeks_convert_and_a_bare_number_is_not_days():
+    # regression: "two (2) weeks" used to be read as 2 days
+    assert values("The Contract Time will be extended by two (2) weeks.")["schedule_impact_days"] == 14
+    assert values("Time Extension: 3 weeks")["schedule_impact_days"] == 21
+
+
+def test_months_are_not_converted_but_recorded():
+    r = rules.extract("The Contract Time will be extended by three (3) months.")
+    assert "schedule_impact_days" not in r.fields
+    assert "three (3) months" in r.context["schedule_in_months"]
+
+
 def test_unchanged_sum_and_time_are_zero_not_null():
     v = values("The Contract Sum will be unchanged.\nNo change in Contract Time.")
     assert v["amount"] == 0.0

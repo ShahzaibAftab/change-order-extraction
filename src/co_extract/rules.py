@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from .normalize import find_dates, find_money, parse_status, squash
+from .normalize import NUM_ALT, duration_to_days, find_dates, find_money, parse_status, squash
 
 FLAGS = re.I | re.M
 
@@ -57,7 +57,7 @@ def _first(patterns: list[str], text: str, *, skip_line: str | None = None):
 
 def _clean_value(v: str) -> str | None:
     v = v.strip().strip(" ,;:-_|")
-    if v.endswith(".") and not re.search(r"\b(?:inc|co|corp|ltd|llc|jr|sr|no)\.$", v, re.I):
+    if v.endswith(".") and not re.search(r"\b(?:inc|co|corp|ltd|llc|jr|sr|no|dept|assoc|bros|st|ave|blvd)\.$", v, re.I):
         v = v[:-1].rstrip()
     if not v or re.fullmatch(r"[_\-. ]+", v) or v.lower() in {"n/a", "na", "none", "tbd", "-"}:
         return None
@@ -184,25 +184,35 @@ def _amount(text: str) -> Candidate | None:
     return None
 
 
+# "five (5) calendar days", "2 weeks": the unit is required, so a bare number
+# after "extended by" is never read as days.
+_DURATION = r"(?:[a-z\-]+\s*)?\(?(?P<n>\d+)\)?\s*(?:calendar\s+|working\s+|business\s+)?(?P<unit>days?|weeks?|months?)\b"
+
+
+def _days(m: re.Match, negative: bool) -> int | None:
+    days = duration_to_days(int(m["n"]), m["unit"])  # months -> None: no fixed length
+    if days is None:
+        return None
+    return -days if negative else days
+
+
 def _schedule(text: str) -> Candidate | None:
     flat = squash(text)
+    m = re.search(r"contract\s+time\s+will\s+be\s+unchanged", flat)
+    if m:
+        return Candidate(0, m.group(0))
+    m = re.search(rf"contract\s+time\s+will\s+be\s+(?P<dir>increased|decreased|extended|reduced)(?:\s+by)?\s*{_DURATION}", flat)
+    if m:
+        d = _days(m, m["dir"] in ("decreased", "reduced"))
+        return Candidate(d, m.group(0)) if d is not None else None
     m = re.search(
-        r"contract\s+time\s+will\s+be\s+(?P<dir>increased|decreased|extended|reduced|unchanged)(?:\s+by)?\s*(?:[a-z\-]+\s*)?\(?(?P<n>\d+)?\)?\s*(?:calendar|working|business)?\s*(?:days?)?",
+        r"(?:schedule\s+impact|time\s+extension|contract\s+time\s+(?:change|adjustment|extension|impact)|days?\s+added|change\s+in\s+contract\s+time|time\s+impact)"
+        r"\s*[:\-]?\s*(?P<sign>[+-])?\s*(?P<n>\d+)\s*(?:(?:calendar\s+|working\s+|business\s+)?(?P<unit>days?|weeks?|months?)\b)?",
         flat,
     )
     if m:
-        if m["dir"] == "unchanged":
-            return Candidate(0, m.group(0))
-        if m["n"]:
-            n = int(m["n"])
-            return Candidate(-n if m["dir"] in ("decreased", "reduced") else n, m.group(0))
-    m = re.search(
-        r"(?:schedule\s+impact|time\s+extension|contract\s+time\s+(?:change|adjustment|extension|impact)|days?\s+added|change\s+in\s+contract\s+time|time\s+impact)\s*[:\-]?\s*(?P<sign>[+-])?\s*(?P<n>\d+)\s*(?:calendar|working|business)?\s*(?:days?)?",
-        flat,
-    )
-    if m:
-        n = int(m["n"])
-        return Candidate(-n if m["sign"] == "-" else n, m.group(0))
+        d = _days(m, m["sign"] == "-")
+        return Candidate(d, m.group(0)) if d is not None else None
     m = re.search(
         r"(?:schedule\s+impact|time\s+extension|contract\s+time|time\s+impact|change\s+in\s+contract\s+time)\s*[:\-]\s*(?:none|no\s+change|n/?a\b|0\b|unchanged)",
         flat,
@@ -212,11 +222,17 @@ def _schedule(text: str) -> Candidate | None:
     m = re.search(r"\bno\s+(?:change|impact|adjustment)\s+(?:to|in|on)\s+(?:the\s+)?(?:contract\s+time|schedule|completion\s+date)", flat)
     if m:
         return Candidate(0, m.group(0))
-    m = re.search(r"\b(?P<dir>extended|reduced|extension|reduction)\s+(?:of|by)\s+(?:[a-z\-]+\s+)?\(?(?P<n>\d+)\)?\s*(?:calendar|working|business)?\s*days?", flat)
+    m = re.search(rf"\b(?P<dir>extended|reduced|extension|reduction)\s+(?:of|by)\s+{_DURATION}", flat)
     if m:
-        n = int(m["n"])
-        return Candidate(-n if m["dir"].startswith("reduc") else n, m.group(0))
+        d = _days(m, m["dir"].startswith("reduc"))
+        return Candidate(d, m.group(0)) if d is not None else None
     return None
+
+
+# A time change stated in months: not convertible to days without guessing.
+_MONTHS_CHANGE = re.compile(
+    rf"\b(?:extend\w*|extension|increas\w*|reduc\w*|decreas\w*|delay\w*|add\w*)\b[^.\n]{{0,40}}?\b(?:{NUM_ALT})\s*(?:\(\s*\d+\s*\)\s*)?months?\b"
+)
 
 
 def _status(text: str) -> Candidate | None:
@@ -251,6 +267,9 @@ def _context(text: str, result: RulesResult) -> None:
     items = _line_items(text)
     if items:
         result.context["line_item_amounts"] = items
+    m = _MONTHS_CHANGE.search(flat)
+    if m:
+        result.context["schedule_in_months"] = m.group(0)
 
 
 _TOTAL_LINE = re.compile(r"^\s*(?:grand\s+|net\s+)?total\b|^\s*total\s+(?:change\s+order|credit|add|request)", re.I)

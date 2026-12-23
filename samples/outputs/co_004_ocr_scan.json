@@ -13,7 +13,7 @@
   },
   "date": {
     "value": null,
-    "confidence": 0.27
+    "confidence": 0.26
   },
   "requested_by": {
     "value": "Westerville Library Board (via ASI #3)",
@@ -35,12 +35,5 @@
     "value": "pending",
     "confidence": 0.99
   },
-  "needs_review": true,
-  "review_reasons": [
-    "contract_number: confidence 0.26 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "change_order_number: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "date: confidence 0.27 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "amount: not found in document (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

@@ -15,7 +15,7 @@ from .confidence import CHECK_FAILED_CAP, Calibrator, Profile
 from .fields import FIELDS, REQUIRED_FOR_PROCESSING
 from .grounding import UNSUPPORTED, ground
 from .ingest import Document
-from .llm import LLMError, LLMExtractor
+from .llm import LLMConfigError, LLMError, LLMExtractor
 from .normalize import clean_text, parse_date, parse_days, parse_money, parse_status, same_value, squash
 
 SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schema" / "change_order.schema.json"
@@ -72,6 +72,7 @@ def _normalize_context(llm_ctx: dict[str, Any] | None, rules_ctx: dict[str, Any]
         out[key] = v
     items = [x for x in (parse_money(v) for v in llm_ctx.get("line_item_amounts") or []) if x is not None]
     out["line_item_amounts"] = items or list(rules_ctx.get("line_item_amounts") or [])
+    out["schedule_in_months"] = rules_ctx.get("schedule_in_months")
     return out
 
 
@@ -105,12 +106,10 @@ def _jsonable(v: Any) -> Any:
     return v.isoformat() if isinstance(v, date) else v
 
 
-def _empty_output(reasons: list[str]) -> dict[str, Any]:
-    cal = Calibrator()
-    conf = round(cal.score("", Profile("none", "null")), 2)
+def _empty_output() -> dict[str, Any]:
+    conf = round(Calibrator().score("", Profile("none", "null")), 2)
     out: dict[str, Any] = {f: {"value": None, "confidence": conf} for f in FIELDS}
     out["needs_review"] = True
-    out["review_reasons"] = reasons
     return out
 
 
@@ -122,15 +121,22 @@ def run(
     threshold: float = DEFAULT_REVIEW_THRESHOLD,
     today: date | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Extract one document. Returns (output, trace); trace is for --explain."""
+    """Extract one document.
+
+    Returns (output, trace). ``output`` is exactly the published contract:
+    nine {value, confidence} fields plus needs_review. Everything else
+    (review reasons, evidence, signals) is in ``trace``; the CLI prints the
+    reasons to stderr.
+    """
     calibrator = calibrator or Calibrator.load()
     reasons: list[str] = list(doc.warnings)
-    trace: dict[str, Any] = {"source": doc.source, "kind": doc.kind, "mode": "llm" if llm else "rules"}
+    trace: dict[str, Any] = {"source": doc.source, "kind": doc.kind, "mode": "llm" if llm else "rules",
+                             "review_reasons": reasons}
 
     if not doc.has_text:
         if not reasons:
             reasons.append("document contains no readable text")
-        out = _empty_output(reasons)
+        out = _empty_output()
         _assert_schema(out)
         return out, trace
 
@@ -141,6 +147,8 @@ def run(
     if llm is not None:
         try:
             llm_res = llm.extract(doc.text)
+        except LLMConfigError:
+            raise  # affects every document: stop, don't degrade silently
         except LLMError as exc:
             reasons.append(f"LLM extraction failed ({exc}); fell back to rules-only extraction")
             trace["mode"] = "rules (llm failed)"
@@ -196,7 +204,7 @@ def run(
     # ---- validation -----------------------------------------------------
     context = _normalize_context(llm_res["context"] if llm_res else None, rules_res.context)
     values = {n: r.value for n, r in results.items()}
-    issues = validate.check(values, context, {n: r.evidence for n, r in results.items()}, today=today)
+    issues = validate.check(values, context, {n: r.evidence for n, r in results.items()}, doc_text=doc.text, today=today)
     for issue in issues:
         reasons.append(f"{issue.code}: {issue.message}")
         if issue.caps_confidence:
@@ -216,7 +224,6 @@ def run(
 
     out: dict[str, Any] = {n: {"value": _jsonable(r.value), "confidence": r.confidence} for n, r in results.items()}
     out["needs_review"] = bool(reasons)
-    out["review_reasons"] = reasons
     _assert_schema(out)
 
     trace["fields"] = {

@@ -33,10 +33,7 @@
   },
   "approval_status": {
     "value": null,
-    "confidence": 0.28
+    "confidence": 0.27
   },
-  "needs_review": true,
-  "review_reasons": [
-    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

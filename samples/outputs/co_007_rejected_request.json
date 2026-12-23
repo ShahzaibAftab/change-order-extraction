@@ -29,18 +29,11 @@
   },
   "schedule_impact_days": {
     "value": null,
-    "confidence": 0.61
+    "confidence": 0.63
   },
   "approval_status": {
     "value": null,
-    "confidence": 0.28
+    "confidence": 0.27
   },
-  "needs_review": true,
-  "review_reasons": [
-    "change_order_number: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "description: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "amount: not found in document (rule-based extractor found nothing (rules-only mode))",
-    "schedule_impact_days: confidence 0.61 below 0.80 (rule-based extractor found nothing (rules-only mode))",
-    "approval_status: confidence 0.28 below 0.80 (rule-based extractor found nothing (rules-only mode))"
-  ]
+  "needs_review": true
 }

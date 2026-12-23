@@ -1,5 +1,5 @@
 {
-  "note": "synthetic note",
+  "note": "synthetic note planted inconsistency: estimate",
   "fields": {
     "project_name": "Pine Hollow Water Treatment Plant Upgrade",
     "contract_number": "PHW-5654",
@@ -22,5 +22,5 @@
       ]
     }
   },
-  "expect_needs_review": null
+  "expect_needs_review": true
 }
