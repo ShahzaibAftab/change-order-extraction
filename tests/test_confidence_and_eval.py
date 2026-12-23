@@ -1,5 +1,9 @@
+import pytest
+
 from co_extract.confidence import SMOOTHING_K, Calibrator, Profile, build_table, prior
-from co_extract.evaluation import error_kind, matches
+from co_extract.evaluation import error_kind, matches, run_set
+from co_extract.llm import LLMError
+from conftest import ROOT, fake_llm
 
 
 def p(**kw):
@@ -49,3 +53,19 @@ def test_error_kinds():
     assert error_kind(None, 100.0) == "missed"
     assert error_kind(90.0, 100.0) == "wrong_value"
     assert error_kind("approved", {"any_of": ["pending", None]}) == "wrong_value"
+
+
+def test_batch_run_stops_when_llm_falls_back(tmp_path):
+    # A transient LLM failure makes a single extract fall back to rules, but a
+    # calibration/eval run must stop: rules output scored as LLM evidence would
+    # skew the table.
+    docs, gold = tmp_path / "docs", tmp_path / "expected"
+    docs.mkdir(); gold.mkdir()
+    src = ROOT / "samples" / "docs" / "co_004_ocr_scan.txt"
+    (docs / src.name).write_text(src.read_text())
+    (gold / "co_004_ocr_scan.json").write_text((ROOT / "samples" / "expected" / "co_004_ocr_scan.json").read_text())
+
+    with pytest.raises(RuntimeError, match="fell back to rules"):
+        run_set(docs, gold, llm=fake_llm(LLMError("timeout")), calibrator=Calibrator(), require_llm=True)
+    recs = run_set(docs, gold, llm=fake_llm(LLMError("timeout")), calibrator=Calibrator())
+    assert recs[0].trace["mode"] == "rules (llm failed)"

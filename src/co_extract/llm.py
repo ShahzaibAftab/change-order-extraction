@@ -6,6 +6,7 @@ Configuration (environment):
   LLM_MODEL       default gpt-4o-mini
   LLM_TIMEOUT     seconds, default 60
   LLM_CACHE_DIR   optional; caches raw responses keyed by (model, prompt, text)
+  LLM_MAX_RETRIES optional; SDK retries for 429/5xx/timeouts (default 2; batch runs use more)
 """
 
 from __future__ import annotations
@@ -95,6 +96,7 @@ class LLMConfig:
     model: str = "gpt-4o-mini"
     timeout: float = 60.0
     cache_dir: str | None = None
+    max_retries: int = 2
 
     @classmethod
     def from_env(cls) -> "LLMConfig | None":
@@ -107,6 +109,7 @@ class LLMConfig:
             model=os.environ.get("LLM_MODEL", "").strip() or cls.model,
             timeout=float(os.environ.get("LLM_TIMEOUT", "60") or 60),
             cache_dir=os.environ.get("LLM_CACHE_DIR", "").strip() or None,
+            max_retries=int(os.environ.get("LLM_MAX_RETRIES", "2") or 2),
         )
 
 
@@ -187,7 +190,7 @@ class LLMExtractor:
                 api_key=config.api_key,
                 base_url=config.base_url,
                 timeout=config.timeout,
-                max_retries=2,
+                max_retries=config.max_retries,
             )
         self.client = client
 
@@ -235,6 +238,9 @@ class LLMExtractor:
             raise self._api_error(exc) from exc
         if not resp.choices:
             raise LLMError("LLM returned no choices")
+        usage = getattr(resp, "usage", None)
+        if usage is not None:
+            log.info("LLM usage: prompt=%s completion=%s tokens", usage.prompt_tokens, usage.completion_tokens)
         choice = resp.choices[0]
         content = choice.message.content or ""
         if choice.finish_reason == "length":

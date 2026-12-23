@@ -101,11 +101,21 @@ def run_set(
     threshold: float = DEFAULT_REVIEW_THRESHOLD,
     today: date | None = None,
     on_doc: Callable[[DocRecord], None] | None = None,
+    require_llm: bool = False,
 ) -> list[DocRecord]:
+    """Run the pipeline over every labelled document.
+
+    ``require_llm`` stops at the first document where the LLM call failed and
+    the pipeline fell back to rules: in a calibration or evaluation run that
+    result would be scored as LLM-mode evidence and quietly skew the numbers.
+    Cached responses make a re-run resume where this one stopped.
+    """
     out = []
     for doc_path, gold_path in find_pairs(docs_dir, expected_dir):
         gold = json.loads(gold_path.read_text())
         output, trace = run(load(str(doc_path)), llm=llm, calibrator=calibrator, threshold=threshold, today=today)
+        if require_llm and llm is not None and trace.get("mode") != "llm":
+            raise RuntimeError(f"{doc_path.name}: {'; '.join(trace.get('review_reasons', [])) or trace.get('mode')}")
         rec = DocRecord(doc_path.name, output, trace, gold)
         for fname, spec in gold.get("fields", {}).items():
             pred = output[fname]["value"]

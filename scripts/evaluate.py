@@ -34,8 +34,14 @@ def main() -> int:
 
     llm = build_extractor(args.mode)
     cal = Calibrator() if args.calibration == "none" else Calibrator.load(args.calibration)
-    docs = run_set(args.docs, args.expected, llm=llm, calibrator=cal, threshold=args.threshold,
-                   on_doc=lambda d: print(f"  {d.stem}: {d.n_wrong} wrong, needs_review={d.output['needs_review']}", file=sys.stderr))
+    try:
+        docs = run_set(args.docs, args.expected, llm=llm, calibrator=cal, threshold=args.threshold,
+                       on_doc=lambda d: print(f"  {d.stem}: {d.n_wrong} wrong, needs_review={d.output['needs_review']}", file=sys.stderr),
+                       require_llm=True)
+    except RuntimeError as exc:
+        print(f"error: LLM call failed, stopping so the fallback is not scored as LLM output: {exc}\n"
+              "Responses so far are cached; re-run to resume.", file=sys.stderr)
+        return 1
     m = metrics(docs, args.threshold)
     cfg = LLMConfig.from_env()
     meta = {
