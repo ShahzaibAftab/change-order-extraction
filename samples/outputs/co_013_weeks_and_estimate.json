@@ -20,12 +20,12 @@
     "confidence": 0.99
   },
   "description": {
-    "value": "Relocate the bus canopy foundations 6 feet east to clear the newly discovered 12\" water main (RFI-112). Includes re-survey, revised footing excavation and anchor bolt layout",
+    "value": "Relocate the bus canopy foundations 6 feet east to clear the newly discovered 12\" water main (RFI-112). Includes re-survey, revised footing excavation and anchor bolt layout.",
     "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 7500.0,
+    "confidence": 0.77
   },
   "schedule_impact_days": {
     "value": 14,

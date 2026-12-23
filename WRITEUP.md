@@ -38,42 +38,82 @@ evidence pattern were right about 90% of the time". `make calibrate` fits it; `m
 tests it.
 
 The evidence is out-of-sample. The table is fitted on 60 generated, labelled documents
-(`data/synthetic`) and evaluated on 12 hand-written ones (`samples/`) that were never used
+(`data/synthetic`) and evaluated on 13 hand-written ones (`samples/`) that were never used
 for fitting. Each hand-written document targets a failure mode: credit in parentheses, an
 email thread with distractor numbers, OCR damage, line items that don't add up, a time-only
 change with dates instead of days, a rejected request, a terse field note, a pay application
 that isn't a change order, a letter with five dollar amounts, a scanned PDF, a change order
 log, and a change stated in weeks with an estimated price.
 
-Held-out results, **rules-only mode** (the outputs committed here were produced without a
-model key):
+### Held-out results
 
-| | priors only | calibrated |
+LLM mode used `openai/gpt-oss-120b` served by Groq, with prompt version `2026-12-23.2`. The
+committed `samples/outputs/` come from this run. Rules-only mode is the same pipeline with no
+key. Full reports: [`eval/`](eval).
+
+13 documents, 96 scored fields:
+
+| | rules only | LLM + rules |
 |---|---|---|
-| expected calibration error | 0.249 | **0.051** |
-| Brier score | 0.144 | **0.083** |
-| AUROC (confidence ranks right above wrong) | 0.91 | **0.95** |
-| silent errors (wrong field in an unflagged doc) | 0 | **0** |
+| fields correct | 65 / 96 (68%) | **93 / 96 (97%)** |
+| invented values (a value where the document has none) | 0 | **0** (9 of 9 absent fields returned null) |
+| wrong values | 0 | 2 |
+| missed (null where the document states a value) | 31 | 1 |
+| documents with an error that were flagged | 9 / 9 | 2 / 2 |
+| silent errors (wrong field in an unflagged document) | 0 | **0** |
+| documents flagged for review | 12 / 13 | 12 / 13 |
 
-Fields at 0.99 were right 54/54 times. Fields under 0.5 averaged 0.16 confidence and were
-right 24% of the time. Every document with an error was flagged (9/9), and so was every
-document that must be flagged (6/6).
+Does calibration help? Compare priors only with the fitted table:
 
-The errors that remain are all misses. Of 96 scored fields, **0 values were invented** (a
-value where the document has none: 9 of 9 absent fields came back null) and **0 were wrong
-values**. All 31 errors are fields left null that the document does state. That is why
-rules-only accuracy is only 68% and 12 of 13 documents are flagged. It is the honest result
-without a model, and the confidence says so.
+| | rules: priors | rules: calibrated | LLM: priors | LLM: calibrated |
+|---|---|---|---|---|
+| expected calibration error | 0.249 | **0.051** | 0.054 | **0.015** |
+| Brier score | 0.144 | **0.083** | 0.026 | **0.025** |
+| AUROC (confidence ranks right above wrong) | 0.91 | **0.95** | **0.89** | 0.80 |
 
-**Not yet measured: LLM mode.** The LLM path is covered by tests (scripted replies, plus the
-real HTTP client against a fake OpenAI-compatible server). Until `make calibrate` runs with
-a key, LLM-mode confidences come from priors. `make all` with `LLM_API_KEY` set fits the
-LLM buckets, regenerates the outputs, and writes `eval/samples_llm.md` with the same tables.
+How to read this:
 
-Caveats: 87 held-out field observations is a small sample. I wrote both labelled sets myself,
-so they share my blind spots. Calibration is specific to a model and prompt version (both are
-recorded in the table). It should be refitted on a few dozen of your real documents before
-the scores are trusted in production.
+- **The scores mean what they say.** In LLM mode, 86 fields scored 0.99 and 85 of them were
+  right (98.8%). In rules-only mode, 54 fields scored 0.99 and all were right, and fields
+  under 0.5 averaged 0.16 confidence and were right 24% of the time.
+- **Every document that must be flagged was flagged (6/6), in both modes.** That covers the
+  pay application, the CO log, the scanned PDF, line items that don't add up, the field note,
+  and the estimate.
+- **The LLM AUROC rests on three errors.** That is too few to rank anything; one error moves
+  it by about a third. Calibration lowered it because of one confident error, described
+  next.
+- **The one confident error.** In the rejected request (co_007), the model quoted "No change
+  to Contract Sum" and returned amount `0` at 0.99. The labelled answer, and the prompt's
+  policy, is the requested $6,200. The quote is real, so grounding passed, and the rules
+  extractor had no amount to disagree with. The document was flagged only because the
+  model's schedule quote was not verbatim. If that quote had been exact, this would have been
+  a silent error. It is the "wrong-but-real quote" failure below, and the fix belongs in
+  validation, not in the score: a zero amount next to a priced request should be a conflict.
+- **The other two errors were caught by low confidence.** On co_001 the model read "NOT
+  VALID UNTIL SIGNED" as pending although the document is signed (0.72, quote-only). On
+  co_007 the schedule quote was invented, so the value was withheld (0.25).
+- **The review rate is high on purpose here.** 12 of 13 held-out documents were flagged, but
+  each one was built around a hard case. On the synthetic set, which looks more like
+  ordinary paperwork, 13 of 60 were flagged in LLM mode.
+
+### What the in-sample run showed
+
+On the 60 synthetic documents the model scored 99.3% (536/540 fields), with 3 silent errors.
+All three are one pattern: a letter addressed to the owner with no project name, where the
+model returned the addressee ("Copper Canyon Fire District") as `project_name` at 0.92. The
+name is in the document, so grounding cannot catch it. This is a real weakness of this
+model and prompt, listed below.
+
+Caveats:
+- 96 held-out fields with 3 LLM errors is a small sample: it shows the scores are not
+  overconfident, but it cannot pin accuracy down to the percent.
+- I wrote both labelled sets myself, so they share my blind spots.
+- The synthetic set is easy for the model (99%), so the fitted LLM table mostly learned
+  "verified quotes are right". Rarer evidence profiles, such as quote-only or disagreement,
+  still score from priors.
+- Calibration is specific to a model and prompt version (both are recorded in the table).
+  It should be refitted on a few dozen of your real documents before the scores are
+  trusted in production.
 
 ## Failure modes
 
@@ -83,7 +123,13 @@ the scores are trusted in production.
   signature date as the document date, a previous CO's amount), grounding passes. The only
   defences are rules disagreement and the cross-field checks. When neither applies (no
   labels, no sums, no line items), this error can be confident and silent. This is the
-  main residual risk.
+  main residual risk, and the measured run shows it twice:
+  - "No change to Contract Sum" read as amount 0 on a rejected $6,200 request (0.99,
+    caught only by another field).
+  - A letter's addressee taken as the project name (0.92, silent, three synthetic letters).
+
+  Next steps: a validation rule for zero amounts beside a priced request, and a prompt rule
+  that an addressee is not a project.
 - **Distractor amounts.** Caught when the document states contract sums or line items, or
   when the rules extractor finds the labelled amount. Otherwise it rests on the prompt.
 - **Day/month order.** `03/04/2025` is read as US order. A day-first document from elsewhere

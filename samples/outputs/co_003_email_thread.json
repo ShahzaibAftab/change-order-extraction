@@ -1,11 +1,11 @@
 {
   "project_name": {
-    "value": null,
-    "confidence": 0.12
+    "value": "Riverside CHC Ph 2",
+    "confidence": 0.92
   },
   "contract_number": {
     "value": null,
-    "confidence": 0.26
+    "confidence": 0.99
   },
   "change_order_number": {
     "value": "6",
@@ -16,24 +16,24 @@
     "confidence": 0.99
   },
   "requested_by": {
-    "value": null,
-    "confidence": 0.21
+    "value": "Priya Raman",
+    "confidence": 0.57
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "Relocate the three floor drains in Kitchen 108 to suit the revised equipment layout (food service drawing FS-101 rev C).",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 4310.0,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
-    "value": null,
-    "confidence": 0.63
+    "value": 0,
+    "confidence": 0.99
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.27
+    "value": "approved",
+    "confidence": 0.99
   },
   "needs_review": true
 }

@@ -16,11 +16,11 @@
     "confidence": 0.99
   },
   "requested_by": {
-    "value": null,
-    "confidence": 0.21
+    "value": "Cedar Valley School District",
+    "confidence": 0.99
   },
   "description": {
-    "value": "Resequence structural steel erection to begin after August 4, 2025. No change to the scope of work",
+    "value": "Resequence structural steel erection to begin after August 4, 2025. No change to the scope of work.",
     "confidence": 0.99
   },
   "amount": {
@@ -28,12 +28,12 @@
     "confidence": 0.99
   },
   "schedule_impact_days": {
-    "value": null,
-    "confidence": 0.63
+    "value": 21,
+    "confidence": 0.72
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.27
+    "value": "approved",
+    "confidence": 0.99
   },
   "needs_review": true
 }

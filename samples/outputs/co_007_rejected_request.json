@@ -8,8 +8,8 @@
     "confidence": 0.99
   },
   "change_order_number": {
-    "value": null,
-    "confidence": 0.07
+    "value": "15",
+    "confidence": 0.99
   },
   "date": {
     "value": "2025-05-02",
@@ -20,20 +20,20 @@
     "confidence": 0.99
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "Additional cost to furnish and install an upsized curb adapter for rooftop unit RTU-3 and the associated roof structural reinforcement.",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 0.0,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
     "value": null,
-    "confidence": 0.63
+    "confidence": 0.25
   },
   "approval_status": {
-    "value": null,
-    "confidence": 0.27
+    "value": "rejected",
+    "confidence": 0.99
   },
   "needs_review": true
 }

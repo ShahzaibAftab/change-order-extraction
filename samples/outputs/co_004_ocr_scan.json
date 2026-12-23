@@ -4,28 +4,28 @@
     "confidence": 0.99
   },
   "contract_number": {
-    "value": null,
-    "confidence": 0.26
+    "value": "WPL-23-0056",
+    "confidence": 0.99
   },
   "change_order_number": {
-    "value": null,
-    "confidence": 0.07
+    "value": "9",
+    "confidence": 0.99
   },
   "date": {
-    "value": null,
-    "confidence": 0.26
+    "value": "2024-11-04",
+    "confidence": 0.62
   },
   "requested_by": {
     "value": "Westerville Library Board (via ASI #3)",
     "confidence": 0.99
   },
   "description": {
-    "value": null,
-    "confidence": 0.02
+    "value": "Provide and install 6 additional duplex receptacles and 2 dedicated 20A circuits at the new Teen Room computer counter. Includes patching and painting of existing gypsum walls.",
+    "confidence": 0.99
   },
   "amount": {
-    "value": null,
-    "confidence": 0.02
+    "value": 5058.35,
+    "confidence": 0.99
   },
   "schedule_impact_days": {
     "value": 3,

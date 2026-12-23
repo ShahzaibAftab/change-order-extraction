@@ -6,7 +6,9 @@ nine fields, each `{"value", "confidence"}`, plus `needs_review`.
 - Output schema: [`schema/change_order.schema.json`](schema/change_order.schema.json)
 - Write-up (approach, how confidence is validated, failure modes): [`WRITEUP.md`](WRITEUP.md)
 - Sample documents → outputs: [`samples/docs/`](samples/docs) → [`samples/outputs/`](samples/outputs)
-- Evaluation reports: [`eval/`](eval)
+- Evaluation reports: [`eval/`](eval). Held-out, LLM mode (`openai/gpt-oss-120b`):
+  93 of 96 fields correct, 0 invented values, 0 silent errors; fields scored 0.99 were right
+  85 of 86 times.
 
 ## Quick start
 
@@ -24,7 +26,8 @@ Only the JSON goes to stdout; review reasons and warnings go to stderr, so the o
 | `LLM_API_KEY` | none | enables the LLM path; without it the pipeline runs rules-only and says so on stderr |
 | `LLM_BASE_URL` | `https://api.openai.com/v1` | any OpenAI-compatible endpoint (OpenRouter, Together, Groq, vLLM, Ollama, ...) |
 | `LLM_MODEL` | `gpt-4o-mini` | |
-| `LLM_CACHE_DIR` | none | caches raw responses by (endpoint, model, prompt version, text); `make calibrate`/`make eval` use `.cache/llm` |
+| `LLM_CACHE_DIR` | none | caches raw responses by (endpoint, model, prompt version, text); `make samples`/`calibrate`/`eval` use `.cache/llm` |
+| `LLM_MAX_RETRIES` | `2` | SDK retries for rate limits, 5xx and timeouts (honours `Retry-After`); batch targets use 8 |
 
 Options pass through `ARGS`: `make extract FILE=x.pdf ARGS="--explain --threshold 0.9"`.
 `--explain` prints per-field evidence, which extractor produced the value, the other
@@ -39,20 +42,21 @@ extractor's value and the confidence profile to stderr. `--mode rules|llm|auto` 
 
 ## Output
 
-Example: `co_002_credit_table.pdf` in LLM mode, with every field quoted correctly and the
-rules extractor agreeing. (Produced by the test suite's scripted model reply; `description` shortened here.)
+Example: [`samples/outputs/co_002_credit_table.json`](samples/outputs/co_002_credit_table.json),
+from the committed LLM-mode run (`openai/gpt-oss-120b` via Groq). Every field is quoted
+correctly and the rules extractor agrees on all nine. (`description` is shortened here.)
 
 ```json
 {
-  "project_name":         {"value": "Eastside Bus Maintenance Facility", "confidence": 0.97},
-  "contract_number":      {"value": "LRTA-C-22-0391", "confidence": 0.97},
-  "change_order_number":  {"value": "11", "confidence": 0.97},
-  "date":                 {"value": "2025-02-06", "confidence": 0.97},
-  "requested_by":         {"value": "Lakeshore Regional Transit Authority (Owner)", "confidence": 0.97},
-  "description":          {"value": "Delete the automatic irrigation system ...", "confidence": 0.97},
-  "amount":               {"value": -12480.0, "confidence": 0.97},
-  "schedule_impact_days": {"value": 0, "confidence": 0.97},
-  "approval_status":      {"value": "approved", "confidence": 0.97},
+  "project_name":         {"value": "Eastside Bus Maintenance Facility", "confidence": 0.99},
+  "contract_number":      {"value": "LRTA-C-22-0391", "confidence": 0.99},
+  "change_order_number":  {"value": "11", "confidence": 0.99},
+  "date":                 {"value": "2025-02-06", "confidence": 0.99},
+  "requested_by":         {"value": "Lakeshore Regional Transit Authority (Owner)", "confidence": 0.99},
+  "description":          {"value": "Delete the automatic irrigation system ...", "confidence": 0.99},
+  "amount":               {"value": -12480.0, "confidence": 0.99},
+  "schedule_impact_days": {"value": 0, "confidence": 0.99},
+  "approval_status":      {"value": "approved", "confidence": 0.99},
   "needs_review": false
 }
 ```
@@ -114,7 +118,7 @@ field's confidence at 0.45. So does any field below the review threshold (defaul
 | target | |
 |---|---|
 | `make extract FILE=...` | one document → JSON on stdout |
-| `make test` | 125 tests: parsers, grounding, validation, rules precision on every labelled document, pipeline behaviour with scripted LLM replies, the HTTP client against a fake OpenAI-compatible server (auth/404/5xx/JSON-mode/repair/cache), CLI exit codes and stdout contract, schema strictness |
+| `make test` | 126 tests: parsers, grounding, validation, rules precision on every labelled document, pipeline behaviour with scripted LLM replies, batch runs stopping when the LLM falls back, the HTTP client against a fake OpenAI-compatible server (auth/404/5xx/JSON-mode/repair/cache), CLI exit codes and stdout contract, schema strictness |
 | `make samples` | re-run all `samples/docs/*` → `samples/outputs/*.json` |
 | `make calibrate` | fit the confidence table on the synthetic labelled set → `calibration/calibration.json` |
 | `make eval` | score the held-out samples (calibrated and priors-only) and the synthetic set → `eval/*.md` |
@@ -128,7 +132,7 @@ schema/change_order.schema.json   published output schema
 src/co_extract/                   pipeline (cli, ingest, llm, rules, normalize, grounding, validate, confidence, pipeline, evaluation)
 samples/docs/                     13 hand-written documents, each targeting a failure mode (5 PDF, 8 text)
 samples/expected/                 gold labels (held out: never used for fitting)
-samples/outputs/                  committed pipeline outputs
+samples/outputs/                  committed pipeline outputs (LLM mode, openai/gpt-oss-120b)
 data/synthetic/                   60 generated, labelled documents used to fit calibration
 calibration/calibration.json      fitted confidence table
 eval/                             evaluation reports
